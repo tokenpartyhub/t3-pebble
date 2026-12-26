@@ -10,6 +10,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'output'
 SITE = ROOT / 'docs'
+KIT = ROOT / 'hardware'
 ARM = OUT / 't3-pebble-rootfs.tar.gz'
 
 def overlay():
@@ -32,12 +33,12 @@ def overlay():
                     tar.addfile(item, stream)
 
 def pages():
-    downloads = SITE / 'downloads'
+    downloads = KIT / 'downloads'
     downloads.mkdir(exist_ok=True)
     copyfile(ROOT / 'build/ui.wasm', SITE / 'ui.wasm')
     copyfile(ROOT / 'system/OFL.txt', SITE / 'OFL.txt')
     copyfile(OUT / 'bin/notify.wav', SITE / 'notify.wav')
-    copyfile(OUT / 'pdf/fit.pdf', SITE / 'fit.pdf')
+    copyfile(OUT / 'pdf/fit.pdf', KIT / 'fit.pdf')
     copyfile(ARM, downloads / ARM.name)
     case_zip = downloads / 't3-pebble-cases.zip'
     with zipfile.ZipFile(case_zip, 'w') as z:
@@ -46,7 +47,7 @@ def pages():
             item.external_attr = 0o100644 << 16
             z.writestr(item, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         add('HARDWARE.md', ROOT / 'HARDWARE.md')
-        add('fit.pdf', SITE / 'fit.pdf')
+        add('fit.pdf', KIT / 'fit.pdf')
         for variant in ['straight', 'return', 'loop']:
             folder = OUT if variant == 'return' else OUT / variant
             files = ['pebble.step','clearances.step','dimensions.json',
@@ -55,9 +56,9 @@ def pages():
                 files += ['wired-test/front-usb.stl','wired-test/rear-closed.stl']
             for name in files:
                 add(variant + '/' + name, folder / name)
-    files = [SITE / 'fit.pdf', downloads / ARM.name, case_zip]
-    (SITE / 'SHA256SUMS').write_text(''.join(
-        f'{sha256(f.read_bytes()).hexdigest()}  {f.relative_to(SITE)}\n' for f in files))
+    files = [KIT / 'fit.pdf', downloads / ARM.name, case_zip]
+    (KIT / 'SHA256SUMS').write_text(''.join(
+        f'{sha256(f.read_bytes()).hexdigest()}  {f.relative_to(KIT)}\n' for f in files))
 
 if __name__ == '__main__':
     {'overlay': overlay, 'pages': pages}[argv[1]]()

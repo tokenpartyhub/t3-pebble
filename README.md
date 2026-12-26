@@ -4,11 +4,11 @@
 
 把柚木派蜥蜴和触摸屏变成一块 T3 Code 掌上助手。忙着做别的事时，不用掏手机。抬手看任务进展，碰到提问就点选答案。任务结束后，把原来的目标和最后的回复放在一起看。突然有了新想法，也能在小屏上发起一个新会话。
 
-[官网与交互试玩](https://tokenpartyhub.github.io/t3-pebble/) · [购买清单](#购买清单) · [装配与电池](HARDWARE.md) · [板端接入](#板端运行) · [下载与校验](#下载与校验)
+[官网与交互试玩](https://tokenpartyhub.github.io/t3-pebble/) · [硬件清单](#硬件清单) · [装配与电池](HARDWARE.md) · [板端接入](#板端运行) · [下载与校验](#下载与校验)
 
-<img src="docs/images/handheld.jpg" alt="116 mm 转接版正背面概念渲染，屏幕使用模拟数据" width="660">
+<img src="hardware/images/handheld.jpg" alt="116 mm 转接版正背面概念渲染，屏幕使用模拟数据" width="660">
 
-**独立 DIY 原型**。与 T3 Code 项目和板卡厂商无隶属关系。无成品销售。Mac 软件、离线演示和 ARM 交叉构建可用，实板显示、触控、音频、电池与外壳配合仍待测试。图为渲染，演示中使用模拟数据。
+**独立硬件原型**。与 T3 Code 项目和板卡厂商无隶属关系。Mac 软件、离线演示和 ARM 交叉构建可用，实板显示、触控、音频、电池与外壳配合仍待测试。图为渲染，演示中使用模拟数据。
 
 ## 选择使用方式
 
@@ -34,7 +34,7 @@ python3 -m venv .venv
 
 ## 极简模式
 
-1. [打开交互试玩](https://tokenpartyhub.github.io/t3-pebble/#demo)，切换到「极简提醒」，点「模拟新提问」再点屏幕里的「知道了」。网页只用模拟数据。网页不访问本机 T3，也不需要账号。
+1. [打开交互试玩](https://tokenpartyhub.github.io/t3-pebble/#demo)，选择「极简提醒」，点小屏里的「知道了」收起提醒。网页只用模拟数据。网页不访问本机 T3，也不需要账号。
 2. 在运行 T3 Code 的 Mac 上安装 Xcode 命令行工具和 Python 3。执行以下命令或双击仓库内的 [T3 Pebble.command](T3%20Pebble.command)。首次启动会从源码编译 Mac 窗口。关闭窗口即可停止。
 
 ```sh
@@ -46,7 +46,7 @@ python3 bridge/t3_pebble.py --once
 
 3. 想只听提示音，运行 `make output/bin/notify.wav && python3 bridge/t3_pebble.py --sound`。终端按 Ctrl+C 停止。Mac 窗口的「状态」页不采集 Mac 资源占用，显示横线。
 
-## 购买清单
+## 硬件清单
 
 | 先后 | 需要什么 | 下单前确认 |
 | --- | --- | --- |
@@ -61,10 +61,10 @@ python3 bridge/t3_pebble.py --once
 
 ## 下载与校验
 
-- [三页 A4 纸样](docs/fit.pdf) 用实际大小打印，核对 50 mm 标尺。
-- [三套外壳 ZIP](docs/downloads/t3-pebble-cases.zip) 包含 STEP、STL、尺寸 JSON 和纸样。先用 `straight/wired-test`。短版转接 PCB 未完成，回弯版限空壳试握。
-- [Tina Linux 增量包](docs/downloads/t3-pebble-rootfs.tar.gz) 内有 ARMv7 静态程序、提示音和可选启动脚本。不要当作整盘镜像刷写。
-- [SHA-256](docs/SHA256SUMS) 可从仓库根目录执行 `(cd docs && shasum -a 256 -c SHA256SUMS)` 校验。
+- [三页 A4 纸样](hardware/fit.pdf) 用实际大小打印，核对 50 mm 标尺。
+- [三套外壳 ZIP](hardware/downloads/t3-pebble-cases.zip) 包含 STEP、STL、尺寸 JSON 和纸样。先用 `straight/wired-test`。短版转接 PCB 未完成，回弯版限空壳试握。
+- [Tina Linux 增量包](hardware/downloads/t3-pebble-rootfs.tar.gz) 内有 ARMv7 静态程序、提示音和可选启动脚本。不要当作整盘镜像刷写。
+- [SHA-256](hardware/SHA256SUMS) 可从仓库根目录执行 `(cd hardware && shasum -a 256 -c SHA256SUMS)` 校验。
 
 ## 极简模式的独立监控
 
@@ -82,7 +82,7 @@ python3 bridge/t3_pebble.py --once
 
 两种模式共用同一个 ARM 程序。掌上助手完成文件复制后，按 [SSH 接入](COMPANION.md#接到开发板) 启动。下面的前台命令与开机服务供极简模式使用。
 
-基于原有 Tina Linux 的用户空间系统，包含 fbdev 显示、evdev 输入、定时器、设备状态、T3 接收器、提示音和可选开机服务。[根文件系统增量包](docs/downloads/t3-pebble-rootfs.tar.gz) 包含 ARMv7 静态程序。不含内核、触摸驱动、Wi-Fi 固件或可整盘刷写的 IMG。保留现有可点亮屏和触摸的固件，先用 USB 有线供电。
+基于原有 Tina Linux 的用户空间系统，包含 fbdev 显示、evdev 输入、定时器、设备状态、T3 接收器、提示音和可选开机服务。[根文件系统增量包](hardware/downloads/t3-pebble-rootfs.tar.gz) 包含 ARMv7 静态程序。不含内核、触摸驱动、Wi-Fi 固件或可整盘刷写的 IMG。保留现有可点亮屏和触摸的固件，先用 USB 有线供电。
 
 1. 按[东山派测试屏幕指引](https://vision.100ask.net/docs/V851S/part3/03-8_TinaSDK_SupportDisplayTouchScreen/)确认原屏可用。在板端执行 [probe.sh](system/probe.sh) 查看屏、输入、声卡与播放器。要求 `/dev/fb0` 为 480×800、16/32 位真彩，触摸为 evdev。退出占用画面的演示程序。自动旋转不在本版范围内。
 2. 通过现有串口配合 TF 卡或已有文件传输方式，把增量包解压到电脑上的空目录，将其中的 `usr/bin/t3-pebble` 和 `usr/share/t3-pebble/notify.wav` 复制到板子的 `/tmp`。自行编译的文件在 `output/bin/` 下。把下面示例中的 IP 换成对端在同一 Wi-Fi 的地址。先前台运行，Ctrl+C 退出。电脑与板端二选一响铃可避免双响。
@@ -120,9 +120,9 @@ make all mac test                  # Zig 0.13.0，Python 3，Clang，Node.js
 export PEBBLE_FONT=/path/to/NotoSansSC-SemiBold.ttf
 python3 tools/make_font.py "$PEBBLE_FONT"   # 只在更改文字时更新
 make case                          # Python 3.12，cadquery 2.6.1，trimesh，networkx，reportlab
-make pages                         # 刷新 docs/ 下的固件、纸样、外壳包和模拟器
+make pages                         # 刷新 hardware/ 中的资料包和 docs/ 中的模拟器
 ```
 
 数字与中文字形为 Noto Sans SC 子集，见 [OFL](system/OFL.txt)。字形生成另需 Pillow。项目附带渲染成品，修改 CAD 尺寸后需重新渲染效果图。已验证本机只读计数、Mac 管道入口、模拟提问、UDP 回环、去重静音、计时和断线恢复，已交叉编译。仍要实测触摸方向、显示、无线连接、扬声器、转接板、充放电和握感。
 
-GitHub Pages 从 `main` 分支的 `/docs` 目录发布。官网的掌上助手是独立的交互样例，极简提醒和离线版使用同一套 C 界面。执行 `make demo` 会生成可直接打开的 `output/demo.html`。网页只加载本站资源，下载和购买链接由用户主动打开。
+GitHub Pages 从 `main` 分支的 `/docs` 目录发布。官网的掌上助手是独立的交互样例，极简提醒和离线版使用同一套 C 界面。执行 `make demo` 会生成可直接打开的 `output/demo.html`。网页只加载本站资源，所有交互均在浏览器本地完成。

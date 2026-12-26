@@ -1,6 +1,6 @@
 system/glyphs.inc linguist-generated=true
 docs/ui.wasm binary
 docs/notify.wav binary
-docs/downloads/* binary
+hardware/downloads/* binary
 *.pdf binary
 *.jpg binary

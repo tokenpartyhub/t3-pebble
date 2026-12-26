@@ -3,182 +3,157 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>T3 Pebble · T3 小鹅卵石 | 给 T3 Code 的掌上助手</title>
-  <meta name="description" content="让 T3 Code 继续工作，有问题等你回答时轻响一声。在线试玩小鹅卵石，查看柚木派蜥蜴购买清单，下载外壳模型，学习独立接入。">
-  <meta name="theme-color" content="#f8f6ef">
-  <meta property="og:title" content="T3 Pebble · T3 小鹅卵石">
-  <meta property="og:description" content="一块能放在掌心的 T3 Code 提醒屏。试试真实界面，再决定要不要动手做。">
-  <meta property="og:image" content="https://tokenpartyhub.github.io/t3-pebble/images/handheld.jpg">
-  <link rel="icon" href="pebble.svg">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
-  <script defer src="companion.js"></script>
+  <title>T3 Pebble 小鹅卵石 · 把 T3 Code 握在手里</title>
+  <meta name="description" content="T3 Pebble 是一块与 T3 Code 联动的随身触屏。不用掏手机，抬手看进度、回答问题、核对结果，或交给 AI 一个新任务。">
+  <meta name="theme-color" content="#030528">
+  <link rel="canonical" href="https://tokenpartyhub.github.io/t3-pebble/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="T3 Pebble · 把 T3 Code 握在手里">
+  <meta property="og:description" content="离开电脑，不用掏手机。来试试在这块掌心小屏上回答 AI 的问题。">
+  <meta property="og:url" content="https://tokenpartyhub.github.io/t3-pebble/">
+  <meta property="og:image" content="https://tokenpartyhub.github.io/t3-pebble/images/night.jpg">
+  <meta property="og:image:alt" content="阳光下的 T3 Pebble，屏幕显示两个会话工作中、一个在等你回答">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="pebble.svg?v=3">
+  <link rel="stylesheet" href="site.css?v=3">
+  <script defer src="site.js?v=3"></script>
+  <script defer src="companion.js?v=3"></script>
 </head>
 <body id="top">
-<header class="wrap">
-  <a href="#top" class="logo"><img width="35" height="35" src="pebble.svg" alt=""> T3 Pebble</a>
-  <nav aria-label="主导航">
-    <a href="#demo">试玩</a><a href="#buy">怎么买</a><a href="#connect">接入</a>
-    <a class="source" href="https://github.com/tokenpartyhub/t3-pebble">GitHub ↗</a>
-  </nav>
-</header>
-<main>
-  <section class="hero wrap">
-    <div class="intro">
-      <p class="kicker">T3 小鹅卵石　 /　 DIY 硬件原型</p>
-      <h1>放下手机，<br><span>任务还在手边。</span></h1>
-      <p class="lead">不用掏手机，也不用再打开 App。抬手看 T3 Code 正在忙什么，回答它的问题，对照目标看结果。有了新想法，就在小屏上开个新会话。</p>
-      <div class="actions"><a class="button" href="#demo">在线试玩 <b>↓</b></a><a class="link" href="#buy">查看购买清单 ↗</a></div>
-      <p class="caption">独立运行 · 无需修改 T3 Code · 无成品在售</p>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a9 9 0 1 1 1.5 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img width="36" height="36" src="pebble.svg?v=3" alt="">T3 Pebble</a>
+      <nav aria-label="主导航">
+        <a href="#story">使用场景</a>
+        <a href="#demo">互动体验</a>
+        <a href="#connect">常见问题</a>
+      </nav>
+      <a class="github" href="https://github.com/tokenpartyhub/t3-pebble">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     </div>
-    <figure class="gallery">
-      <div class="plate">
-        <img id="product" width="1100" height="902" src="images/handheld.jpg" alt="米白色小鹅卵石的正面和背面，概念渲染">
-        <span id="figure-no">01 / 03</span>
-        <div class="gallery-controls" aria-label="切换设计图">
-          <button type="button" data-move="-1" aria-label="上一张设计图">←</button>
-          <button type="button" data-move="1" aria-label="下一张设计图">→</button>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-photo">
+        <img src="images/night.jpg" alt="米白色的 T3 Pebble 坐在蓝色底座上，显示两个任务工作中，一个在等你回答" width="1672" height="941" fetchpriority="high">
+        <a href="#demo" class="signal" aria-label="在小屏上回答新提问"></a>
+        <span class="photo-label">产品效果图</span>
+      </div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">T3 小鹅卵石 <i></i> 掌上 AI 助手</p>
+          <h1 id="title">把 <em>T3 Code</em><br>握在手里<span>。</span></h1>
+          <p class="lead">T3 Pebble 是一块与 T3 Code 联动的随身触屏。<br class="wide">离开电脑，不用掏手机，也能看进度、回答问题，<br class="wide">把刚想到的事交给 AI。</p>
+          <div class="hero-actions">
+            <a class="cta" href="#demo">试试这块屏 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="sound" href="#story">看看怎么用 <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+          </div>
         </div>
       </div>
-      <figcaption id="gallery-caption" aria-live="polite">116 mm 转接版 · 概念渲染，需另做转接板</figcaption>
-    </figure>
-  </section>
-
-  <section id="demo" class="forest">
-    <div class="wrap split">
-      <div class="demo-copy">
-        <p class="kicker">01　 /　 试试这块屏</p>
-        <h2>从一个待答问题开始。</h2>
-        <p>点小屏里的任务卡，选一个答案，确认后看看会话如何继续。也可以打开完成的任务，对照原来的目标看结果。</p>
-        <div class="modes">
-          <button id="rich" aria-pressed="true">掌上助手</button>
-          <button id="simple" aria-pressed="false">极简提醒</button>
-        </div>
-        <div id="quick" class="events">
-          <button data-open="ask">回答问题 ♪</button>
-          <button data-open="done">查看结果</button>
-          <button data-open="idea">新想法</button>
-        </div>
-        <p role="status" id="notice">本站仅演示，不访问 T3，不发送真实任务。</p>
-        <div id="basic" hidden>
-        <div class="events">
-          <button id="ask" disabled>模拟新提问 ♪</button>
-          <button id="answer" disabled>模拟已回答</button>
-          <button id="disconnect" disabled>模拟掉线</button>
-        </div>
-        <p role="status" id="event-state">正在加载模拟器…</p></div>
-        <div class="facts">
-          <p><strong>有问题再响</strong>单个问题可选答案或自己填写。权限审批仍回电脑处理。</p>
-          <p><strong>完成后看结果</strong>原始目标和最新回复放在一起。执行结束并不等于已经验收。</p>
-          <p><strong>随手记想法</strong>键入或用快捷短语起草任务，确认项目和内容后再新建会话。</p>
-        </div>
-      </div>
-      <figure class="sim">
-        <div class="device">
-          <div id="hand" aria-label="掌上助手交互演示"></div>
-          <canvas hidden width="480" height="800" aria-label="可点按的 T3 Pebble 模拟触屏">请在支持 WebAssembly 的浏览器中打开。</canvas>
-          <i></i>
-        </div>
-        <figcaption>可点按触屏 · 全部为模拟数据，不连接本机 T3</figcaption>
+    </section>
+    <section id="story" class="story wrap">
+      <figure>
+        <img src="images/hand.jpg" width="1254" height="1254" loading="lazy" alt="咖啡杯旁，手里的 T3 Pebble 正在询问月报要导出成哪种格式">
+        <figcaption class="photo-label">使用场景示意</figcaption>
       </figure>
+      <div class="story-copy">
+        <p class="eyebrow">提问提醒</p>
+        <h2>去泡杯咖啡吧。<br>需要你时，它会响。</h2>
+        <p>你让 T3 Code 整理月报，起身离开了电脑。刚倒好咖啡，手边的小屏轻响一声。</p>
+        <blockquote>“月报要导出成哪种格式？”</blockquote>
+        <p>点选 Excel，确认发送。AI 继续整理，你也可以安心喝完这杯咖啡。</p>
+        <button type="button" id="listen" class="listen">
+          <svg aria-hidden="true"><use href="#sound"/></svg>
+          <span>试听提示音</span>
+        </button>
+        <span id="sound-status" role="status"></span>
+      </div>
+    </section>
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap playground">
+        <div class="tour">
+          <h2 id="demo-title">你来决定下一步。</h2>
+          <p class="instruction">点按小屏，看 Agent 如何回应。仅使用示例数据。</p>
+          <div class="scenes" role="group" aria-label="选择体验场景">
+            <button data-scene="ask" aria-pressed="true">回答问题</button>
+            <button data-scene="progress" aria-pressed="false">查看进度</button>
+            <button data-scene="done" aria-pressed="false">核对结果</button>
+            <button data-scene="idea" aria-pressed="false">新建任务</button>
+            <button data-scene="quiet" aria-pressed="false">极简提醒</button>
+          </div>
+        </div>
+        <div class="pair" data-state="ask" data-direction="out">
+          <div class="computer">
+            <div class="window-bar"><i></i><i></i><i></i><strong>T3 Code</strong></div>
+            <div class="session">
+              <div class="agent-heading">
+                <span class="orb" aria-hidden="true"></span>
+                <div><p class="session-label">Agent</p><h3 id="job">整理销售月报</h3></div>
+                <span id="phase">等你回答</span>
+              </div>
+              <div class="session-content">
+                <p id="prompt"></p>
+                <div id="activity"></div>
+              </div>
+              <p id="sync"></p>
+            </div>
+          </div>
+          <div class="stream" aria-hidden="true"><i></i><i></i><i></i></div>
+          <figure class="stage">
+            <div class="device">
+              <div id="hand" aria-label="T3 Pebble 互动演示">
+                <p>请启用 JavaScript 体验这块小屏。</p>
+              </div>
+              <canvas hidden width="480" height="800" aria-label="极简提醒触屏演示，可点按屏幕切换会话、时钟、计时或状态"></canvas>
+            </div>
+            <figcaption>
+              <button id="reset" type="button"><svg aria-hidden="true"><use href="#restart"/></svg>重新体验</button>
+              <span id="notice" class="sr-only" role="status"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="connect" class="wrap questions">
+      <div>
+        <p class="eyebrow">常见问题</p>
+        <h2>与 T3 Code<br>一起使用。</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>离开电脑后，任务在哪里运行？</summary>
+          <p>任务仍在电脑上的 T3 Code 里运行。Pebble 通过同一个局域网连接电脑，把所选项目的进展带到你手边。连接期间，电脑需要保持唤醒并联网。</p>
+        </details>
+        <details>
+          <summary>我可以直接在小屏上回答哪些问题？</summary>
+          <p>开启发送功能后，你可以回答单个待答问题，点选答案或自己输入，确认后再发出。需要授权的操作和多题表单仍在电脑上处理。</p>
+        </details>
+        <details>
+          <summary>放在公共桌面上，会显示任务内容吗？</summary>
+          <p>掌上助手会显示会话标题、问题和回复摘录。想少展示一点，可以使用极简提醒，只看工作中和待回答的数量及临时编号，回电脑回答。</p>
+        </details>
+        <details>
+          <summary>体验里的任务会真的发出去吗？</summary>
+          <p>不会。你填写的回答和新想法只保留在当前页面，刷新后就会清空。页面展示的是 T3 Pebble 原型的交互示例和效果图。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><img src="pebble.svg?v=3" width="32" height="32" alt="">T3 Pebble</a>
+      <span>独立开发，与 T3 Code 官方无隶属关系</span>
+      <a href="https://github.com/tokenpartyhub/t3-pebble">项目源码 <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a href="OFL.txt">字体许可</a>
     </div>
-  </section>
-
-  <section class="wrap content" id="buy">
-    <p class="kicker">02　 /　 购买清单</p>
-    <h2>有配套触屏，先用手里的。</h2>
-    <p class="lead">T3 Pebble 是一套 DIY 设计。想体验工作进展、问答和新会话，一台运行 T3 Code 的 Mac 就够了。想把它放在桌上，再准备下面的硬件。</p>
-    <dl class="shopping">
-      <div>
-        <dt><small>01 / 必备</small>柚木派蜥蜴</dt>
-        <dd>找 YuzukiHD-Lizard，芯片为全志 V851S。先确认板卡版本、Wi-Fi 配置和配套的 Tina Linux 固件。<div class="links"><a href="https://vision.100ask.net/docs/V851S/Describe/">百问网购买指引 ↗</a><a href="https://item.taobao.com/item.htm?id=692970888824">淘宝 ↗</a><a href="https://www.aliexpress.com/item/1005005034517794.html">AliExpress ↗</a></div></dd>
-      </div>
-      <div>
-        <dt><small>02 / 必备</small>配套电容触摸屏</dt>
-        <dd>按 3.1 英寸、480 × 800、D310T9362V1 设计。核对屏背型号、24P 显示和 6P 触摸两条排线。百问网资料标记屏幕暂未上架，板卡链接不保证含屏，请向商家确认库存和价格。
-          <details><summary>下单前，发给商家核对</summary><p>请确认是柚木派蜥蜴 V851S，套件是否包含 3.1 英寸电容触摸屏和已验证显示、触摸、Wi-Fi 的固件？能否提供屏背型号、双排线连接正反面照片、板卡版本和功放贴装情况？</p></details>
-        </dd>
-      </div>
-      <div>
-        <dt><small>03 / 先用有线</small>USB-C 与网络</dt>
-        <dd>准备可靠的 5 V 电源、USB-C 线和可信的局域网。电脑和板子保持联网。先用原系统点亮屏幕，确认触摸方向，再安装小屏程序。</dd>
-      </div>
-      <div>
-        <dt><small>04 / 后续选配</small>声音、外壳与电池</dt>
-        <dd>先让 Mac 响铃。确认实板功放及负载后再配喇叭。语音草稿另需能在板上录音的麦克风和电脑上的本地转写模型，未验证板载收音。803440 的 3.7 V 标称值只能用于初选，须核对保护、充放电规格，配电源路径管理和稳压升压，切勿把电芯直接接开发板。<div class="links"><a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/HARDWARE.md">查看供电、功放与装配方案 ↗</a></div></dd>
-      </div>
-    </dl>
-  </section>
-
-  <section class="shell">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">03　 /　 机身设计</p>
-        <h2>圆一点，再短一点。</h2>
-        <p>四角半径 18 mm，背面弧度更大，拿起来像一块温润的鹅卵石。屏幕和主板平行固定，放回底座时整机后仰 15°，排线不用跟着动。</p>
-        <ul class="variants">
-          <li><b>140 mm</b><span>直排有线版，优先试装与测功耗。</span></li>
-          <li><b>116 mm</b><span>主板移到屏后，回接转接板还需设计。</span></li>
-          <li><b>106 mm</b><span>仅试握空壳。回弯与元件区有冲突，勿折真排线。</span></li>
-        </ul>
-        <div class="links"><a href="fit.pdf">打印 A4 纸样 ↗</a><a href="downloads/t3-pebble-cases.zip" download>三套 STEP / STL ↓</a></div>
-      </div>
-      <figure><img class="diagram" width="440" height="360" loading="lazy" src="images/fpc.svg" alt="回弯方案中，6P 触摸排线弯曲段与元件区有重叠"><figcaption>FPC 排线示意 · 先用纸条检查走线，按实物核对两根排线</figcaption></figure>
-    </div>
-  </section>
-  <section class="wrap content" id="connect">
-    <p class="kicker">04　 /　 独立接入</p>
-    <h2>先在 Mac 跑通，再连板子。</h2>
-    <p class="lead">掌上助手只连接你指定的一个 T3 项目。电脑读取任务，板端通过 SSH 显示画面并传回触摸。独立程序调用 T3 命令行，无需修改 T3 Code。</p>
-    <div class="steps">
-      <article>
-        <h3>01　试用掌上助手</h3>
-        <p>在 Mac 上准备带 Tk 的 Python 3.10+、T3 CLI 和 Git。将路径替换成已有的 T3 项目目录。第一遍只读查看。要回答和新建会话，退出后在最后一条命令末尾加 <code>--allow-send</code>。</p>
-        <pre><code>git clone https://github.com/tokenpartyhub/t3-pebble.git
-cd t3-pebble
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python bridge/panel.py --project "/你的项目目录"</code></pre>
-      </article>
-      <article>
-        <h3>02　让小屏接过来</h3>
-        <p>先按下方有线步骤拷贝程序和提示音，停止其他占屏程序。在可信的开发板上配置 SSH，核验主机指纹，将主机别名 <code>pebble</code> 换成自己的。保持电脑在线并运行下方命令。</p>
-        <pre><code>.venv/bin/python bridge/panel.py --project "/你的项目目录" --ssh pebble --allow-send</code></pre>
-      </article>
-      <article>
-        <h3>03　确认再发送</h3>
-        <p>点待答会话，选答案或编辑草稿。点「新想法」可发起新任务。检查项目和内容，再点「发送回答」或「创建并开始」。新任务继承项目默认模型和权限，可能修改文件和产生费用。命令行按会话提交，状态变化或回执不清时先回电脑核对。</p>
-      </article>
-    </div>
-    <div class="links"><a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/COMPANION.md">完整接入与语音选配 ↗</a><a href="downloads/t3-pebble-rootfs.tar.gz" download>下载板端增量包 ↓</a></div>
-    <h3 class="subhead">只想听提醒，或先给开发板做有线测试？</h3>
-    <p>极简模式仅读取匿名状态，不显示对话，也不能回答或新建。两种模式只能选一个占用屏幕。</p>
-    <div class="steps">
-      <article>
-        <h3>01　启动 Mac 窗口</h3>
-        <p>需要 Python 3 和 Xcode 命令行工具。适配 T3 Code v0.1.17 的本地数据库结构。执行后会编译并打开窗口，关窗即停。</p>
-        <pre><code>git clone https://github.com/tokenpartyhub/t3-pebble.git
-cd t3-pebble
-python3 bridge/t3_pebble.py --once
-./"T3 Pebble.command"</code></pre>
-      </article>
-      <article>
-        <h3>02　准备开发板</h3>
-        <p>保留原固件。确认 <code>/dev/fb0</code> 为 480 × 800，触摸已可用。将<a href="downloads/t3-pebble-rootfs.tar.gz" download>板端增量包</a>解压到电脑空目录，把 <code>usr/bin/t3-pebble</code> 和 <code>usr/share/t3-pebble/notify.wav</code> 复制到板端 <code>/tmp</code>。在板端运行，地址换成电脑 IP。</p>
-        <pre><code>chmod +x /tmp/t3-pebble
-PEBBLE_PC=192.168.1.20 PEBBLE_TONE=/tmp/notify.wav /tmp/t3-pebble</code></pre>
-      </article>
-      <article>
-        <h3>03　从电脑发出模拟提问</h3>
-        <p>关掉 Mac 试玩窗口。在仓库目录执行第一条命令模拟提问，地址换成板子 IP。等约 5 秒，确认看到提问后按 Ctrl+C，运行第二条接入本机真实状态。没有喇叭时在命令末尾加 <code>--sound</code> 由 Mac 提醒。</p>
-        <pre><code>python3 bridge/t3_pebble.py --board 192.168.1.51 --demo
-python3 bridge/t3_pebble.py --board 192.168.1.51</code></pre>
-      </article>
-    </div>
-    <p class="note">极简模式仅在可信局域网使用。UDP 38510 按来源 IP 过滤，未加密，请勿映射到公网。实板触控、声音、续航和整机装配仍待验证。板端包只包含用户空间程序和可选服务，不能整盘刷写。</p>
-    <div class="links"><a href="https://github.com/tokenpartyhub/t3-pebble#板端运行">完整安装说明 ↗</a><a href="https://github.com/tokenpartyhub/t3-pebble/archive/refs/heads/main.zip">下载全部源码 ↓</a><a href="SHA256SUMS">文件校验值 ↗</a></div>
-  </section>
-</main>
-<footer class="wrap"><a class="logo" href="#top"><img src="pebble.svg" width="27" height="27" alt=""> T3 Pebble</a><span>独立 DIY 项目 · 与 T3 Code 及板卡厂商无隶属关系</span><a href="OFL.txt">字体许可</a></footer>
+  </footer>
 </body>
 </html>

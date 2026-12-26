@@ -1,10 +1,10 @@
-# T3 Pebble装配笔记
+# T3 Pebble 装配笔记
 
-先用 [A4 纸样](https://tokenpartyhub.github.io/t3-pebble/fit.pdf) 核对现有模块。选实际大小，量准 50 mm 标尺。纸样均从正面看，后盖相当于透明。无须拆下已接好的屏去试折。
+先用 [A4 纸样](https://github.com/tokenpartyhub/t3-pebble/raw/refs/heads/main/hardware/fit.pdf) 核对现有模块。选实际大小，量准 50 mm 标尺。纸样均从正面看，后盖相当于透明。无须拆下已接好的屏去试折。
 
 ## 外壳怎么选
 
-[下载三套外壳](https://tokenpartyhub.github.io/t3-pebble/downloads/t3-pebble-cases.zip)。下表的目录名称以解压后为准。自己编译时，`return` 版本在 `output/` 根目录。
+[下载三套外壳](https://github.com/tokenpartyhub/t3-pebble/raw/refs/heads/main/hardware/downloads/t3-pebble-cases.zip)。下表的目录名称以解压后为准。自己编译时，`return` 版本在 `output/` 根目录。
 
 | 方案 | 外形 / mm | 从有效显示区下沿到机身底部 | 用途 |
 | --- | --- | --- | --- |
