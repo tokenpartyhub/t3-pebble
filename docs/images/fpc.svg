@@ -1,0 +1,25 @@
+<svg role="img" aria-label="两根排线的假设弯曲段" viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg">
+<rect width="440" height="360" fill="#e9eee7"/>
+<g fill="#173b35" font-size="13">
+<text x="22" y="30" font-size="16" font-weight="bold">触摸排线能卷到背面吗？</text>
+<text x="22" y="54" font-size="12">下图把两根排线摊平，橙框表示假定的 180° 弯曲段。</text>
+<g transform="translate(40,91)">
+<g fill="#4b7065" text-anchor="middle" font-size="11"><text x="0" y="-7">0</text><text x="75" y="-7">5</text><text x="150" y="-7">10</text><text x="225" y="-7">15</text><text x="300" y="-7">20 mm</text></g>
+<path d="M0 0H345M0 0V5M75 0V5M150 0V5M225 0V5M300 0V5" stroke="#88a398" fill="none"/>
+<text x="0" y="27" font-weight="bold">24P 显示</text><text x="230" y="27">19.68 mm</text>
+<rect y="38" width="295.2" height="34" rx="5" fill="#b5d4c8"/>
+<rect x="220.2" y="38" width="75" height="34" rx="4" fill="#32645d"/>
+<text x="246" y="60" fill="white" font-size="12">补强</text>
+<rect x="96.95" y="33" width="117.8" height="44" rx="6" fill="#ff983033" stroke="#c66317" stroke-width="2"/>
+<text x="0" y="105" font-weight="bold">6P 触摸</text><text x="266" y="105">22.18 mm</text>
+<rect y="116" width="332.7" height="34" rx="5" fill="#b5d4c8"/>
+<rect x="287.7" y="116" width="45" height="34" fill="#32645d"/><text x="298" y="138" font-size="12" fill="white">补强</text>
+<rect x="126" y="116" width="139" height="34" fill="#ffb1a2"/>
+<rect x="115.7" y="111" width="117.8" height="44" rx="6" fill="#ff983033" stroke="#c66317" stroke-width="2"/>
+<text x="140" y="138" fill="#822e1b" font-weight="bold">元件区有重叠</text>
+</g>
+<path d="M22 267H418" stroke="#c6d4ca"/>
+<text x="22" y="291">以半径 2.5 mm、尾尖低于屏下沿 1.1 mm 为例，</text>
+<text x="22" y="312">触摸排线约 7.7 至 15.6 mm 处会受弯。</text>
+<text x="22" y="337" fill="#805132" font-size="12">元件范围按图估读，半径仅用于计算，请勿照图折真排线。</text>
+</g></svg>

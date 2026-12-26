@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T3 Pebble · 随身提醒屏</title>
+<style>
+:root{font-family:var(--font-sans,"PingFang SC",system-ui,sans-serif);color:var(--foreground,#263b37);font-size:14px;--edge:var(--border,#c7d2cd);--soft:var(--secondary,#eef2ee)}
+*{box-sizing:border-box}body{margin:0}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(212px,32%);gap:20px;max-width:930px;margin:auto;align-items:start}
+button{font:inherit;border:1px solid var(--edge);background:transparent;color:inherit;padding:8px 11px;cursor:pointer;border-radius:12px;transition:background .12s}button:hover{background:var(--soft)}
+button[aria-pressed=true],#new{background:#184742;color:#fff6df;border-color:#184742}button:active{transform:translateY(1px)}nav{display:flex;gap:6px;margin-bottom:12px}
+figure{margin:0}figure img,figure svg{width:100%;aspect-ratio:1.22;object-fit:cover;border-radius:var(--radius,16px);display:block}figure #dock{object-fit:contain;background:#c9c9c4}
+[hidden]{display:none!important}aside{display:flex;flex-direction:column;align-items:center;gap:10px}
+canvas{display:block;width:min(100%,270px);aspect-ratio:3/5;border-radius:13px;touch-action:none;cursor:pointer;box-shadow:0 0 0 1px #15343230}
+small{font-size:12px;opacity:.74;line-height:1.7}h3{font-size:17px;margin:13px 0 6px;font-weight:650}p{margin:0 0 8px;font-size:14px;line-height:1.68}#actions{width:100%;max-width:270px;display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:13px}#new{grid-column:1/-1}#actions button{padding:8px 10px}#status{display:block;text-align:center}svg text{font-family:inherit}
+@media(max-width:560px){main{grid-template-columns:1fr;gap:14px}aside{align-items:center}nav{justify-content:center}nav button{padding:8px 7px;font-size:12px}figure img,figure svg{max-height:365px}canvas{max-width:230px}}
+</style><main><section><nav><button data-id="pair" aria-pressed="true">116 mm</button><button data-id="loop">106 mm</button><button data-id="dock">底座</button><button data-id="layout">排线</button></nav>
+<figure>
+<img id="pair" alt="圆润米白色随身屏正反面渲染" src="PAIRPNG">
+<img id="loop" hidden alt="106 毫米回弯验证版" src="LOOPPNG">
+<img id="dock" hidden alt="松绿色可分离桌面底座" src="DOCKPNG">
+<img id="layout" hidden src="FPCSVG" alt="双排线弯曲空间示意"></figure>
+<h3 id="title">T3 Pebble · 随身提醒屏</h3><p id="caption">78 × 116 × 27 mm。主板移到屏幕后方，原排线平铺。需要另做转接板，机身比直排版短 24 mm。</p>
+</section><aside><canvas width="480" height="800" aria-label="可点击的板端界面模拟器"></canvas><small>可点按屏幕 · 试试下方模拟事件</small><div id="actions"><button id="new">模拟新提问 ♪</button><button id="resolve">模拟已回答</button><button id="disconnect">模拟掉线</button></div>
+<small id="status" role="status">演示数据 · 未连接你的 T3 Code</small>
+</aside></main>
+<script>
+const $=s=>document.querySelector(s), tabs=document.querySelectorAll('nav button');
+const copy={pair:['T3 Pebble · 随身提醒屏','78 × 116 × 27 mm。主板移到屏幕后方，原排线平铺。需要另做转接板，机身比直排版短 24 mm。'],loop:['106 mm · 只验证握感','这版比直排版短 34 mm。在当前假设下，回弯会碰到触摸排线上的元件区。先试空壳，别折真排线。'],dock:['离座后也能握持','底座后仰 15°，没有充电触点。屏和板随整机一起倾斜，拿起时两根排线不动。'],layout:['两根排线需要分别核对','116 mm 版用转接板改变走线方向。106 mm 版还需确认触摸元件、焊点、补强片和允许弯折范围。']};
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(o=>{o.setAttribute('aria-pressed',o===b);document.getElementById(o.dataset.id).toggleAttribute('hidden',o!==b)});[$('#title').textContent,$('#caption').textContent]=copy[b.dataset.id]});
+const bin=Uint8Array.from(atob('WASMB64'),c=>c.charCodeAt(0));
+const app=new WebAssembly.Instance(new WebAssembly.Module(bin)).exports, canvas=$('canvas'),ctx=canvas.getContext('2d'),img=ctx.createImageData(480,800);
+const fb=new Uint32Array(app.memory.buffer,app.pixels(),480*800);
+const chime=new Audio('data:audio/wav;base64,TONEDATA');
+let live=true,nonce=2,question=true;
+function now(){return Math.floor(performance.now())}
+function render(){
+ const d=new Date();app.draw(now(),d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(),d.getDay(),d.getHours(),d.getMinutes());
+ for(let i=0;i<fb.length;i++){let c=fb[i],j=i*4;img.data[j]=c>>16;img.data[j+1]=(c>>8)&255;img.data[j+2]=c&255;img.data[j+3]=255}
+ ctx.putImageData(img,0,0);
+}
+function send(play){
+ const buf=new Uint8Array(app.memory.buffer,app.frame(),42);buf.fill(0);
+ buf.set([84,51,80,49,question?2:3,+question,0,0,(nonce>>8)&255,nonce&255,...(question?[130,1,3]:[1,2,3])]);
+ const code=app.receive(now());render();
+ if(play&&code===2){chime.currentTime=0;chime.play().catch(()=>{$('#status').textContent='演示环境限制音频，可在独立试玩文件中试听。'})}
+}
+function emit(q){live=true;question=q;if(q)nonce++;$('#disconnect').textContent='模拟掉线';$('#status').textContent=q?(app.muted()?'新提问 · 已静音':'新提问 · 同一条只提醒一次'):'模拟已回答 · 会话恢复工作'; send(true)}
+$('#new').onclick=()=>emit(true);$('#resolve').onclick=()=>emit(false);
+$('#disconnect').onclick=()=>{live=!live;$('#disconnect').textContent=live?'模拟掉线':'重新连接';$('#status').textContent=live?'已恢复模拟连接':'模拟超过 8.5 秒未收到数据';if(live)send(false);else{app.expire(now()+9000);render()}};
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();app.press(Math.floor((e.clientX-r.left)*480/r.width),Math.floor((e.clientY-r.top)*800/r.height),now());render()});
+app.metrics(23,54,38);send(false);setInterval(()=>live?send(false):render(),1000);
+</script></html>

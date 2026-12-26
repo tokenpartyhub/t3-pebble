@@ -1,0 +1,5 @@
+#!/bin/sh
+set -a
+if [ -r /etc/t3-pebble.conf ]; then . /etc/t3-pebble.conf; fi
+set +a
+exec /usr/bin/t3-pebble
