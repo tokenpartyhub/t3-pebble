@@ -44,11 +44,17 @@ const quietDisplay = (() => {
       for (let i=0, j=0; i<pixels.length; i++, j+=4) {
         const c = pixels[i];
         const r = c >> 16, g = (c >> 8) & 255, b = c & 255;
-        // Tint cool landscape pixels for this edition. Keep the warm accents.
-        const cool = Math.max(0, g-r);
-        image.data[j] = r - cool * .32;
-        image.data[j+1] = g - cool * 1.08;
-        image.data[j+2] = b + cool * .95;
+        // Use warm gray for the scenery, keeping the sunset and cabin lights.
+        if (g > r || b > r) {
+          const gray = (r + 2*g + b) / 4;
+          image.data[j] = gray * 1.08;
+          image.data[j+1] = gray;
+          image.data[j+2] = gray * .93;
+        } else {
+          image.data[j] = r;
+          image.data[j+1] = g;
+          image.data[j+2] = b;
+        }
         image.data[j+3] = 255;
       }
       ctx.putImageData(image, 0, 0);
