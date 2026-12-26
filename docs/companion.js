@@ -3,8 +3,19 @@
   const hand = document.getElementById('hand');
   const notice = document.getElementById('notice');
   const scenes = document.querySelectorAll('[data-scene]');
-  const question = '月报要导出成哪种格式？';
-  const goal = '按周汇总销售额，标出增长最快的一周。';
+  const question = '第三周退款 3 万元，销售额怎么算？';
+  const goal = '汇总这四周的销售额，标出最高的一周。';
+  const gross = [7, 8, 10, 9];
+  const refunds = [0, 0, 3, 0];
+  const weeks = ['第一周','第二周','第三周','第四周'];
+  const net = '扣除退款', orders = '按下单额';
+  // Both paths run locally. The demo never infers a rule from free text.
+  function report(rule) {
+    const values = gross.map((amount, i) => rule===net ? amount-refunds[i] : amount);
+    const peak = Math.max(...values);
+    const winner = values.indexOf(peak);
+    return { values, winner, headline: weeks[winner]+'最高，'+peak+' 万元' };
+  }
   let answer = '';
   let idea = '';
   let phase = 'ask';
@@ -82,7 +93,7 @@
     scene('home');
     agent('已连接','销售分析',['项目已连接','正在同步会话'],'在小屏上选择一个任务。','idle','项目会话');
     header('手边的任务',false);
-    const status = {ask:'等你回答', progress:'工作中', done:'已完成'};
+    const status = {ask:'等你回答', progress:'工作中', done:'已完成', custom:'示例预览'};
     task('整理销售月报',status[phase],()=>open(phase));
     if (idea) task(idea.slice(0,11)+(idea.length>11?'…':''),'新会话 · 已排队',receipt);
     else node('p','点开月报，查看最新进展。','hint');
@@ -92,62 +103,69 @@
   function ask() {
     scene('ask');
     phase = 'ask';
-    agent('等你回答',goal,['读取四周的销售数据','确认月报的导出格式'],question);
     answer = '';
+    agent('等你回答',goal,['四周下单额分别为 7、8、10、9 万元','第三周有 3 万元退款','等你确认计算方式'],question);
     header('等你回答');
-    node('span','整理销售月报','hint');
-    node('p',question.replace('哪种','\n哪种'),'question');
-    button('Excel',()=>review(false,'Excel'),'choice primary');
-    button('CSV',()=>review(false,'CSV'),'choice');
+    node('span','销售月报 · 第三周下单 10 万元','hint');
+    node('p',question.replace('，','，\n'),'question');
+    button(net,()=>review(false,net),'choice primary');
+    button(orders,()=>review(false,orders),'choice');
     button('自己回答',()=>edit(false,''),'custom');
   }
 
   function progress() {
+    const rule = [orders, net].includes(answer) ? answer : orders;
     scene('progress');
     phase = 'progress';
     header('正在整理月报');
-    if (answer) result('你的回答',answer,true);
-    else result('任务目标',goal);
-    const update = node('p','正在汇总四周的销售额。','hint');
+    result(rule===answer ? '你的选择' : '示例计算方式',rule);
+    node('p',rule===net ? '第三周扣掉 3 万元，计入 7 万元。' : '第三周按下单额计入 10 万元。','hint');
     const meter = node('div','','meter');
     const fill = node('i','','',meter);
-    button('看看完成后的结果',done,'primary bottom');
-
-    const ack = answer ? '收到回复 · '+answer.slice(0,28) : '正在汇总销售记录。';
-    agent('工作中',goal,['读取销售数据','汇总每周销售额'],ack,answer ? 'in' : 'idle');
+    button('直接看结果',done,'primary bottom');
+    const confirmed = rule===answer;
+    agent('工作中',goal,['确认计算方式','重新汇总四周销售额'],
+      confirmed ? '收到，'+rule+'。继续做月报。' : '示例按下单额计算。', confirmed ? 'in' : 'idle');
     timers = [
       setTimeout(()=>{
-        fill.style.width='48%';
-        update.textContent='正在比较每周的增长率。';
-        agent('工作中',goal,['读取销售数据','汇总每周销售额','计算增长率'],'已汇总四周数据，正在计算增长率。');
-      },1500),
-      setTimeout(()=>{
-        fill.style.width='90%';
-        update.textContent='第三周增长最快，正在导出月报。';
-        agent('工作中',goal,['汇总每周销售额','比较增长率','导出月报'],'已找到增长最快的一周。');
-      },3200),
-      setTimeout(done,5100)
+        fill.style.width='75%';
+        agent('工作中',goal,['按「'+rule+'」汇总','比较四周的销售额'],'正在标出最高的一周。');
+      },1000),
+      setTimeout(done,2500)
     ];
   }
 
   function done() {
+    const rule = [orders, net].includes(answer) ? answer : orders;
     scene('done');
     phase = 'done';
-    const format = ['Excel','CSV'].includes(answer) ? answer+' ' : '';
-    const summary = '第三周增长最快，从 8 万元升至 10 万元，增长 25%。';
-    agent('已完成',goal,['汇总四周销售额','标记第三周的增长','导出'+format+'月报'],'月报已完成，结果已送到小屏。');
-    header('月报已完成');
+    const {values, winner, headline} = report(rule);
+    const other = rule===net ? orders : net;
+    agent('已完成',goal,['计算方式 · '+rule,'第三周计入 '+values[2]+' 万元',headline],
+      '如果改为「'+other+'」，'+report(other).headline+'。');
+    header(headline);
     result('原始目标',goal);
     const chart = node('div','','weekly');
     chart.setAttribute('role','img');
-    chart.setAttribute('aria-label','第一周 7 万，第二周 8 万，第三周 10 万，第四周 11 万');
-    for (const value of [7,8,10,11]) {
-      const bar = node('i','','',chart);
+    chart.setAttribute('aria-label',values.map((v,i)=>weeks[i]+v+'万元').join('，'));
+    values.forEach((value,i)=>{
+      const bar = node('i','',i===winner ? 'highest' : '',chart);
       bar.dataset.value=value+'万';
-      bar.style.height=100*value/11+'%';
-    }
-    node('p','已导出'+format+'月报。'+summary,'hint');
-    button('＋ 给 AI 一个新任务',()=>edit(true,''),'primary bottom');
+      bar.style.height=100*value/Math.max(...gross)+'%';
+    });
+    node('p',rule+' · 第一至第四周','hint');
+    button('换个答案试试',ask,'primary bottom');
+    button('＋ 新任务',()=>edit(true,''),'custom');
+  }
+
+  function customReceipt() {
+    scene('ask');
+    phase = 'custom';
+    agent('示例预览',goal,['已确认回答内容','演示在这里结束'],'自定义回答只在本页预览，没有发送。','idle');
+    header('你的回答');
+    result('仅供预览',answer,true);
+    node('p','网页不会调用 AI。选择预设答案，可以看到两种计算结果。','hint');
+    button('返回选项',ask,'primary bottom');
   }
 
   function edit(isNew, text) {
@@ -191,7 +209,8 @@
         receipt();
       } else {
         answer=text;
-        progress();
+        if (text===net || text===orders) progress();
+        else customReceipt();
       }
     },'primary',row);
   }
@@ -221,11 +240,11 @@
   }
 
   function open(name) {
-    const actions = {ask,progress,done,idea:()=>edit(true,''),quiet};
+    const actions = {ask,progress,done,custom:customReceipt,idea:()=>edit(true,''),quiet};
     actions[name]();
   }
 
-  document.querySelector('.signal').onclick = ask;
+  document.querySelectorAll('a[href="#demo"]').forEach(link=>link.onclick = ask);
   for (const tab of scenes) tab.onclick = () => open(tab.dataset.scene);
   document.getElementById('reset').onclick = () => {
     idea='';

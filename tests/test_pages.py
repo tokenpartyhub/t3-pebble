@@ -59,6 +59,8 @@ class TestPages(unittest.TestCase):
             self.assertEqual(sha256((KIT / name).read_bytes()).hexdigest(), digest)
         with zipfile.ZipFile(KIT / 'downloads/t3-pebble-cases.zip') as cases:
             self.assertIsNone(cases.testzip())
+            self.assertEqual(cases.read('CERN-OHL-P-2.0.txt'), (ROOT / 'case/LICENSE').read_bytes())
+            self.assertEqual(cases.read('NOTICE'), (ROOT / 'case/NOTICE').read_bytes())
             self.assertEqual(cases.read('fit.pdf'), (KIT / 'fit.pdf').read_bytes())
             self.assertEqual(cases.read('HARDWARE.md'), (ROOT / 'HARDWARE.md').read_bytes())
             for variant, height in [('straight', 140), ('return', 116), ('loop', 106)]:
@@ -72,4 +74,6 @@ class TestPages(unittest.TestCase):
                              (SITE / 'notify.wav').read_bytes())
             self.assertEqual(tar.extractfile('etc/t3-pebble.conf').read(),
                              (ROOT / 'system/t3-pebble.conf').read_bytes())
+            self.assertEqual(tar.extractfile('usr/share/t3-pebble/LICENSE').read(),
+                             (ROOT / 'LICENSE').read_bytes())
             self.assertEqual(tar.extractfile('usr/bin/t3-pebble').read(4), b'\x7fELF')

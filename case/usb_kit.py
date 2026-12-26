@@ -117,10 +117,19 @@ def build():
     pdf.parent.mkdir(exist_ok=True)
     sheet(PROJECT, pdf, report["grams"], report["seconds"])
     shutil.copyfile(pdf, PACKAGE / pdf.name)
+    bundle()
+
+
+def bundle():
+    """Package the verified plate and notices without needing to re-slice."""
     shutil.copyfile(KIT / "README.md", PACKAGE / "README.md")
+    shutil.copyfile(ROOT / "LICENSE", PACKAGE / "LICENSE")
+    shutil.copyfile(ROOT / "case/LICENSE", PACKAGE / "CERN-OHL-P-2.0.txt")
+    shutil.copyfile(ROOT / "case/NOTICE", PACKAGE / "NOTICE")
     shutil.copyfile(ROOT / "system/probe.sh", PACKAGE / "probe.sh")
     # Never package temporary G-code, other profiles, fixtures or component envelopes.
-    files = ["README.md", pdf.name, PROJECT.name, "slice.json", "geometry.json", "probe.sh",
+    files = ["README.md", "LICENSE", "CERN-OHL-P-2.0.txt", "NOTICE",
+             "USB-P0-fit.pdf", PROJECT.name, "slice.json", "geometry.json", "probe.sh",
              "STL/front-usb.stl", "STL/rear-closed.stl", "STEP/assembled.step",
              "STEP/front-usb.step", "STEP/rear-closed.step"]
     sums = "".join(f"{hashlib.sha256((PACKAGE / f).read_bytes()).hexdigest()}  {f}\n"

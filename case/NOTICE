@@ -1,0 +1,15 @@
+T3 Pebble enclosure
+Copyright (c) 2026 T3 Pebble contributors
+SPDX-License-Identifier: CERN-OHL-P-2.0
+Source: https://github.com/tokenpartyhub/t3-pebble/tree/main/case
+
+The original enclosure designs in case/pebble.py, their dimensioned
+drawings and their original CAD and mesh exports (STEP, STL and the
+enclosure geometry in 3MF) are licensed under the CERN Open Hardware
+Licence Version 2 - Permissive. See case/LICENSE in the source repository
+or CERN-OHL-P-2.0.txt in the enclosure downloads. This design is an
+experimental prototype, supplied without warranty.
+
+Other original software and documentation are distributed under the MIT
+License in the repository root. Third-party boards, slicer profiles and
+machine templates, fonts, and trademarks are not relicensed here.

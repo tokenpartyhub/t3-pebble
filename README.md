@@ -1,20 +1,40 @@
 <img src="docs/pebble.svg" width="48" alt="">
 
-# T3 Pebble · T3 小鹅卵石
+# T3 Pebble · 你在等 AI，AI 也在等你。
 
-把柚木派蜥蜴和触摸屏变成一块 T3 Code 掌上助手。忙着做别的事时，不用掏手机。抬手看任务进展，碰到提问就点选答案。任务结束后，把原来的目标和最后的回复放在一起看。突然有了新想法，也能在小屏上发起一个新会话。
+你让 T3 Code 跑测试、改页面、做月报，然后起身去冲杯咖啡。回来才发现，月报早就停了。AI 在等你决定，退款要不要从销售额里扣掉。
 
-[官网与交互试玩](https://tokenpartyhub.github.io/t3-pebble/) · [硬件清单](#硬件清单) · [装配与电池](HARDWARE.md) · [板端接入](#板端运行) · [下载与校验](#下载与校验)
+**T3 Pebble 是一款为 T3 Code 设计的开源桌面触屏原型。** 哪个任务需要你、它在问什么、你有什么选择，放在同一块小屏上。选好答案，核对后发回原会话。电脑继续干活，手机留在口袋里。
 
-<img src="hardware/images/handheld.jpg" alt="116 mm 转接版正背面概念渲染，屏幕使用模拟数据" width="660">
+**[试着做一次决定 →](https://tokenpartyhub.github.io/t3-pebble/#demo)**　[用自己的 T3 项目试读](COMPANION.md)　[下载首版外壳](https://github.com/tokenpartyhub/t3-pebble/raw/refs/heads/main/hardware/first-print/Pebble-USB-P0.zip)　[参与项目](CONTRIBUTING.md)
 
-**独立硬件原型**。与 T3 Code 项目和板卡厂商无隶属关系。Mac 软件、离线演示和 ARM 交叉构建可用，实板显示、触控、音频、电池与外壳配合仍待测试。图为渲染，演示中使用模拟数据。
+[<img src="docs/images/oak.jpg" alt="T3 Pebble 桌面外观概念图，两项工作中，一项等你回答" width="760">](https://tokenpartyhub.github.io/t3-pebble/#demo)
+
+*外观概念图。网页仅使用示例数据。独立项目，与 T3 Code 和板卡厂商无隶属关系。*
+
+## 为什么值得专门做一块屏
+
+最先想帮的是经常同时跑几个 AI 任务的开发者。人离开屏幕时，很难分清「还在算」和「等我答」。手机可以提醒，Pebble 想再省掉几步，让需要决定的那一题一直留在手边，答完就能放下。需要读完整上下文、审代码或批准权限的事，留在电脑上。
+
+## 已经验证了什么
+
+- **Mac 面板能读取真实项目。** 可查看工作中的会话、待答单题、目标和最新回复。默认只读，无需修改 T3 Code。[接入与限制](COMPANION.md#接口和边界)
+- **真实提问触发过硬件提醒。** 使用 Pebble 的 Mac 面板和另一台 [Toki 0.3 原型机](https://tokenpartyhub.github.io/toki-site/#progress)，屏幕显示 1 个待答问题。用户在电脑回答后，数量归零。该次实测只覆盖提醒。
+- **Pebble 整机还待验证。** 直排 USB 外壳已完成切片，尚未实打。小屏的显示、触摸和真实回传仍待上板。回答和新建任务的代码路径已通过[模拟测试](tests/test_companion.py)。
+
+下一步先让一条真实提问从 T3 到达 Pebble，再由用户在小屏确认，核对原任务是否恢复。随后让同一批开发者交替用手机和小屏，比较从提问到任务恢复的时间、误答情况和第二周主动使用频率。我们还需要知道，有多少人愿意付费留下它。
+
+## 开源与参与
+
+[软件源码 · MIT](LICENSE)　[外壳设计 · CERN-OHL-P-2.0](case/LICENSE)　[参数化 CAD 源文件](case/pebble.py)　[提交实测反馈](https://github.com/tokenpartyhub/t3-pebble/issues/new)
+
+欢迎复现、修改和制作。外壳设计范围见[设计声明](case/NOTICE)。Noto 字形保留 [SIL OFL](system/OFL.txt)。第三方开发板、切片器配置、品牌及标识沿用各自权利条款。网页与仓库中的概念效果图仅用于项目展示。
 
 ## 选择使用方式
 
 | 想做什么 | 使用方式 |
 | --- | --- |
-| 先体验，再决定买什么 | [打开官网试玩](https://tokenpartyhub.github.io/t3-pebble/#demo)。回答示例问题、检查结果，或者写一个新任务。示例只留在网页内存中。 |
+| 先在网页体验 | [打开官网试玩](https://tokenpartyhub.github.io/t3-pebble/#demo)。回答示例问题、检查结果，或者写一个新任务。示例只留在网页内存中。 |
 | 随手看进展、答题、发起任务 | [掌上助手](COMPANION.md) · 独立的 Python 程序，用 T3 CLI 读取一个项目。默认只读，显式启用发送后逐项确认。可在 Mac 上使用或通过 SSH 驱动小屏。 |
 | 只需要听提问提醒 | [极简模式](#极简模式) · 只看匿名数量和编号，用 Mac 窗口或可信局域网单向 UDP，不展示内容。回答仍在电脑上完成。 |
 
@@ -52,7 +72,7 @@ python3 bridge/t3_pebble.py --once
 | --- | --- | --- |
 | 已有触屏套件 | 先用原装板屏、USB-C 供电线、可靠的 5 V 电源和可信局域网 | 原固件能显示、能触摸，板端已联网。能传文件就不必另买 TF 卡。 |
 | 从零开始 | 柚木派蜥蜴 YuzukiHD-Lizard（全志 V851S）和配套 480 × 800 电容触摸屏 | 先看[百问网硬件与购买页](https://vision.100ask.net/docs/V851S/Describe/)，再查[淘宝](https://item.taobao.com/item.htm?id=692970888824)或 [AliExpress](https://www.aliexpress.com/item/1005005034517794.html)。链接指向板卡渠道。官方资料标记触屏暂未上架，价格、库存和套装内容须问商家。 |
-| 桌面试装 | 先印纸样，再按实测尺寸打印有线版、底座和压片 | 确认板型、玻璃尺寸、两根 FPC 方向和插座位置。机壳参数见[装配说明](HARDWARE.md)。 |
+| 桌面试装 | 先按[首样说明](hardware/first-print/README.md)印纸样，核对后只打印有线前壳与后盖 | 确认板型、玻璃尺寸、两根 FPC 方向和插座位置。机壳参数见[装配说明](HARDWARE.md)。 |
 | 后续选配 | 匹配功放的喇叭、带保护的 1S 电池组、电源路径管理及 5 V 升压 | 可以先由 Mac 响铃，先用 USB 供电。未确定功放、负载、电芯规格前暂缓购买。 |
 
 给商家发这句话即可核对套件。
@@ -61,6 +81,7 @@ python3 bridge/t3_pebble.py --once
 
 ## 下载与校验
 
+- **[直排 USB 首打包](hardware/first-print/Pebble-USB-P0.zip)** 含两件 STL、分件与装配 STEP、可编辑的 3MF 工程和 1∶1 纸样。已在 A1 配置下试切，实物尺寸、装配和上板待验。[试装步骤](hardware/first-print/README.md)
 - [三页 A4 纸样](hardware/fit.pdf) 用实际大小打印，核对 50 mm 标尺。
 - [三套外壳 ZIP](hardware/downloads/t3-pebble-cases.zip) 包含 STEP、STL、尺寸 JSON 和纸样。先用 `straight/wired-test`。短版转接 PCB 未完成，回弯版限空壳试握。
 - [Tina Linux 增量包](hardware/downloads/t3-pebble-rootfs.tar.gz) 内有 ARMv7 静态程序、提示音和可选启动脚本。不要当作整盘镜像刷写。

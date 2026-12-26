@@ -21,6 +21,7 @@ def overlay():
         'usr/bin/t3-pebble-run': 'system/t3-pebble-run',
         'usr/share/t3-pebble/notify.wav': 'output/bin/notify.wav',
         'usr/share/t3-pebble/OFL.txt': 'system/OFL.txt',
+        'usr/share/t3-pebble/LICENSE': 'LICENSE',
     }
     with ARM.open('wb') as buf, GzipFile(filename='', fileobj=buf, mode='wb', mtime=0) as gz:
         with tarfile.open(mode='w', fileobj=gz) as tar:
@@ -47,6 +48,9 @@ def pages():
             item.external_attr = 0o100644 << 16
             z.writestr(item, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
         add('HARDWARE.md', ROOT / 'HARDWARE.md')
+        add('LICENSE', ROOT / 'LICENSE')
+        add('CERN-OHL-P-2.0.txt', ROOT / 'case/LICENSE')
+        add('NOTICE', ROOT / 'case/NOTICE')
         add('fit.pdf', KIT / 'fit.pdf')
         for variant in ['straight', 'return', 'loop']:
             folder = OUT if variant == 'return' else OUT / variant
@@ -56,7 +60,8 @@ def pages():
                 files += ['wired-test/front-usb.stl','wired-test/rear-closed.stl']
             for name in files:
                 add(variant + '/' + name, folder / name)
-    files = [KIT / 'fit.pdf', downloads / ARM.name, case_zip]
+    files = [KIT / 'fit.pdf', downloads / ARM.name, case_zip,
+             KIT / 'first-print/Pebble-USB-P0.zip']
     (KIT / 'SHA256SUMS').write_text(''.join(
         f'{sha256(f.read_bytes()).hexdigest()}  {f.relative_to(KIT)}\n' for f in files))
 

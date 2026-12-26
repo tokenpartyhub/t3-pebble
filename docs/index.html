@@ -3,24 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>T3 Pebble 小鹅卵石 · 把 T3 Code 握在手里</title>
-  <meta name="description" content="T3 Pebble 是一块与 T3 Code 联动的随身触屏。不用掏手机，抬手看进度、回答问题、核对结果，或交给 AI 一个新任务。">
+  <title>T3 Pebble · 你在等 AI，AI 也在等你。</title>
+  <meta name="description" content="T3 Pebble 是一款为 T3 Code 打造的开源触屏原型。离开电脑时，看看哪个任务需要你，回答问题，再核对结果。">
   <meta name="theme-color" content="#faf8f1">
   <link rel="canonical" href="https://tokenpartyhub.github.io/t3-pebble/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
-  <meta property="og:title" content="T3 Pebble · 把 T3 Code 握在手里">
-  <meta property="og:description" content="离开电脑，不用掏手机。来试试在这块掌心小屏上回答 AI 的问题。">
+  <meta property="og:title" content="T3 Pebble · 你在等 AI，AI 也在等你。">
+  <meta property="og:description" content="同一份月报，两个答案。试着回答一个问题，看看你的决定怎样改变 AI 的工作结果。">
   <meta property="og:url" content="https://tokenpartyhub.github.io/t3-pebble/">
-  <meta property="og:image" content="https://tokenpartyhub.github.io/t3-pebble/images/oak.jpg?v=5">
-  <meta property="og:image:alt" content="阳光下的 T3 Pebble，屏幕显示两个会话工作中、一个在等你回答">
+  <meta property="og:image" content="https://tokenpartyhub.github.io/t3-pebble/images/oak.jpg?v=6">
+  <meta property="og:image:alt" content="T3 Pebble 概念效果图，屏幕显示两个会话工作中、一个在等你回答">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="pebble.svg?v=5">
-  <link rel="stylesheet" href="site.css?v=5">
-  <script defer src="site.js?v=5"></script>
-  <script defer src="companion.js?v=5"></script>
+  <link rel="icon" href="pebble.svg?v=6">
+  <link rel="stylesheet" href="site.css?v=6">
+  <script defer src="site.js?v=6"></script>
+  <script defer src="companion.js?v=6"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,11 +31,11 @@
   </svg>
   <header>
     <div class="wrap bar">
-      <a href="#top" class="brand"><img width="36" height="36" src="pebble.svg?v=5" alt="">T3 Pebble</a>
+      <a href="#top" class="brand"><img width="36" height="36" src="pebble.svg?v=6" alt="">T3 Pebble</a>
       <nav aria-label="主导航">
-        <a href="#story">使用场景</a>
-        <a href="#demo">互动体验</a>
-        <a href="#connect">常见问题</a>
+        <a href="#demo">试用小屏</a>
+        <a href="#story">为什么用它</a>
+        <a href="#proof">原型进展</a>
       </nav>
       <a class="github" href="https://github.com/tokenpartyhub/t3-pebble">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     </div>
@@ -43,45 +43,28 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="hero-photo">
-        <img src="images/oak.jpg?v=5" alt="米白色的 T3 Pebble 坐在墨绿色底座上，显示两个任务工作中，一个在等你回答" width="1672" height="941" fetchpriority="high">
+        <img src="images/oak.jpg?v=6" alt="米白色的 T3 Pebble 坐在墨绿色底座上，显示两个任务工作中，一个在等你回答" width="1672" height="941" fetchpriority="high">
         <a href="#demo" class="signal" aria-label="在小屏上回答新提问"></a>
-        <span class="photo-label">产品效果图</span>
+        <span class="photo-label">外观概念图</span>
       </div>
       <div class="wrap">
         <div class="hero-copy">
-          <p class="eyebrow">小鹅卵石 <i></i> 掌上 AI 助手</p>
-          <h1 id="title">把 <em>T3 Code</em><br>握在手里<span>。</span></h1>
-          <p class="lead">T3 Pebble 是一块与 T3 Code 联动的随身触屏。<br class="wide">从书桌走到沙发，不用掏手机，也能看进度、<br class="wide">回答问题，或是交给 AI 一个新任务。</p>
+          <p class="eyebrow">T3 Pebble <i></i> T3 Code 的开源小屏原型</p>
+          <h1 id="title">你在等 <em>AI</em>，<br><em>AI</em> 也在等你<span>。</span></h1>
+          <p class="lead">同时跑着几个任务，哪个卡住了？<br>Pebble 把问题和选项送到手边。<br>不用掏手机，点选、确认，让 AI 接着做。</p>
           <div class="hero-actions">
-            <a class="cta" href="#demo">试试这块屏 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="sound" href="#story">看看怎么用 <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+            <a class="cta" href="#demo">回答一个问题 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="sound" href="#proof">看看做到哪了 <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
           </div>
         </div>
-      </div>
-    </section>
-    <section id="story" class="story wrap">
-      <figure>
-        <img src="images/latte.jpg?v=5" width="1254" height="1254" loading="lazy" alt="咖啡杯旁，手里的 T3 Pebble 正在询问月报要导出成哪种格式">
-        <figcaption class="photo-label">使用场景示意</figcaption>
-      </figure>
-      <div class="story-copy">
-        <p class="eyebrow">提问提醒</p>
-        <h2>去泡杯咖啡吧。<br>需要你时，它会响。</h2>
-        <p>你让 T3 Code 整理月报，起身离开了电脑。刚倒好咖啡，手边的小屏轻响一声。</p>
-        <blockquote>“月报要导出成哪种格式？”</blockquote>
-        <p>点选 Excel，确认发送。AI 继续整理，你也可以安心喝完这杯咖啡。</p>
-        <button type="button" id="listen" class="listen">
-          <svg aria-hidden="true"><use href="#sound"/></svg>
-          <span>试听提示音</span>
-        </button>
-        <span id="sound-status" role="status"></span>
       </div>
     </section>
     <section id="demo" aria-labelledby="demo-title">
       <div class="wrap playground">
         <div class="tour">
-          <h2 id="demo-title">换你来试试。</h2>
-          <p class="instruction">点按小屏，看 Agent 如何回应。仅使用示例数据。</p>
+          <p class="demo-label">互动演示 <i></i> 模拟数据</p>
+          <h2 id="demo-title">哪一周卖得最好？</h2>
+          <p class="instruction">在小屏上选个答案，看看结果有何不同。</p>
           <div class="scenes" role="group" aria-label="选择体验场景">
             <button data-scene="ask" aria-pressed="true">回答问题</button>
             <button data-scene="progress" aria-pressed="false">查看进度</button>
@@ -103,13 +86,13 @@
                 <p id="prompt"></p>
                 <div id="activity"></div>
               </div>
-              <p id="sync"></p>
+              <p id="sync" role="status"></p>
             </div>
           </div>
           <div class="stream" aria-hidden="true"><i></i><i></i><i></i></div>
           <figure class="stage">
             <div class="device">
-              <div id="hand" aria-label="T3 Pebble 互动演示">
+              <div id="hand" role="group" aria-label="T3 Pebble 互动演示">
                 <p>请启用 JavaScript 体验这块小屏。</p>
               </div>
               <canvas hidden width="480" height="800" aria-label="极简提醒触屏演示，可点按屏幕切换会话、时钟、计时或状态"></canvas>
@@ -122,34 +105,87 @@
         </div>
       </div>
     </section>
+    <section id="story" class="story wrap">
+      <figure>
+        <img src="images/latte.jpg?v=6" width="1254" height="1254" loading="lazy" alt="咖啡杯旁，手里的 T3 Pebble 正在询问月报要导出成哪种格式">
+        <figcaption class="photo-label">使用场景示意</figcaption>
+      </figure>
+      <div class="story-copy">
+        <p class="eyebrow">离开电脑的那几分钟</p>
+        <h2>拿着咖啡，<br>也能给 AI 回话。</h2>
+        <p>你让三个 AI 同时干活。一个在跑测试，一个在改页面，只有整理月报的那个，停下来问你。</p>
+        <blockquote>“月报要导出成哪种格式？”</blockquote>
+        <p>选 Excel，再确认一下。两次点按，把回答送回原来的会话。不用解锁手机、翻聊天记录，也不用开口。</p>
+        <button type="button" id="listen" class="listen">
+          <svg aria-hidden="true"><use href="#sound"/></svg>
+          <span>试听提示音</span>
+        </button>
+        <span id="sound-status" role="status"></span>
+      </div>
+    </section>
+    <section id="proof" aria-labelledby="proof-title">
+      <div class="wrap proof-grid">
+        <div class="proof-intro">
+          <p class="eyebrow">原型进展</p>
+          <h2 id="proof-title">今天，你能<br>试到哪一步？</h2>
+          <p>有 Mac 和 T3 Code，就可以用自己的项目试试只读面板。</p>
+          <a class="cta" href="https://github.com/tokenpartyhub/t3-pebble/blob/main/COMPANION.md">在 Mac 上试用 <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <ol class="evidence">
+          <li>
+            <h3>读到真实任务</h3>
+            <p>Mac 面板已经能读取所选项目的会话，列出待答问题，对照任务目标和最新回复。默认只读。</p>
+            <a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/bridge/companion.py">查看接入代码 <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </li>
+          <li>
+            <h3>真实提问触发了硬件提醒</h3>
+            <p>Pebble 的 Mac 面板把待答数量送到了 Toki 原型机。用户在电脑回答后，设备上的数字从 1 回到 0。</p>
+            <a href="https://tokenpartyhub.github.io/toki-site/#progress">查看 Toki 验证记录 <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </li>
+          <li class="next">
+            <h3>下一步，在 Pebble 上答完这一题</h3>
+            <p>首版外壳已完成切片，还没打出实物。我们要在真机上点一次回答，亲眼看到原来等待的任务继续运行。</p>
+            <a href="https://github.com/tokenpartyhub/t3-pebble/tree/main/hardware/first-print">获取外壳与试装指南 <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
     <section id="connect" class="wrap questions">
       <div>
         <p class="eyebrow">常见问题</p>
-        <h2>与 T3 Code<br>一起使用。</h2>
+        <h2>多一块屏，<br>值得吗？</h2>
       </div>
       <div class="faq">
         <details open>
+          <summary>手机也能提醒，为什么还要 Pebble？</summary>
+          <p>如果你偶尔才遇到一次提问，手机就够了。Pebble 想帮的是经常同时跑几个任务的人。把待答的问题留在看得见的地方，伸手就能处理。我们会让同一批用户轮流用手机和小屏，比较从提问到任务恢复的时间，再看他们愿不愿意把小屏留在桌上。</p>
+        </details>
+        <details>
           <summary>离开电脑后，任务在哪里运行？</summary>
-          <p>任务仍在电脑上的 T3 Code 里运行。Pebble 通过同一个局域网连接电脑，把所选项目的进展带到你手边。连接期间，电脑需要保持唤醒并联网。</p>
+          <p>任务仍在电脑上的 T3 Code 里运行。小屏按同一局域网连接设计。电脑可以关闭显示器，但要保持唤醒，运行 T3 Code 和独立面板。</p>
         </details>
         <details>
           <summary>我可以直接在小屏上回答哪些问题？</summary>
-          <p>开启发送功能后，你可以回答单个待答问题，点选答案或自己输入，确认后再发出。需要授权的操作和多题表单仍在电脑上处理。</p>
+          <p>原型支持一条会话中的单个问题。手动开启发送后，可点选或输入回答，再核对原题并确认。权限审批和多题表单请回电脑处理。答案发送和新建会话目前通过了模拟测试。</p>
         </details>
         <details>
           <summary>放在公共桌面上，会显示任务内容吗？</summary>
           <p>掌上助手会显示会话标题、问题和回复摘录。想少展示一点，可以使用极简提醒，只看工作中和待回答的数量及临时编号，回电脑回答。</p>
         </details>
         <details>
+          <summary>能自己做一台吗？</summary>
+          <p>可以从开源软件和外壳设计开始。软件采用 MIT 许可，外壳采用 CERN-OHL-P-2.0 许可。你可以先在 Mac 上试读，也可以打印纸样、核对手里的板和屏。<a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/CONTRIBUTING.md">查看参与方式</a></p>
+        </details>
+        <details>
           <summary>体验里的任务会真的发出去吗？</summary>
-          <p>不会。你填写的回答和新想法只保留在当前页面，刷新后就会清空。页面展示的是 T3 Pebble 原型的交互示例和效果图。</p>
+          <p>不会。网页不会连接你的 T3 Code。示例里的数字由浏览器根据选项计算，手写回答只作预览。输入留在当前页面，刷新后清空。</p>
         </details>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap foot">
-      <a class="brand" href="#top"><img src="pebble.svg?v=5" width="32" height="32" alt="">T3 Pebble</a>
+      <a class="brand" href="#top"><img src="pebble.svg?v=6" width="32" height="32" alt="">T3 Pebble</a>
       <span>独立开发，与 T3 Code 官方无隶属关系</span>
       <a href="https://github.com/tokenpartyhub/t3-pebble">项目源码 <svg aria-hidden="true"><use href="#external"/></svg></a>
       <a href="OFL.txt">字体许可</a>

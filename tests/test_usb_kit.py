@@ -30,6 +30,9 @@ class UsbPrototype(TestCase):
             files.add(PREFIX + name)
         self.assertCountEqual(self.archive.namelist(), files)
         self.assertEqual(self.read("README.md"), (KIT / "README.md").read_bytes())
+        for name, source in [("LICENSE", "LICENSE"), ("NOTICE", "case/NOTICE"),
+                             ("CERN-OHL-P-2.0.txt", "case/LICENSE")]:
+            self.assertEqual(self.read(name), (ROOT / source).read_bytes())
         self.assertEqual(self.read("probe.sh"), (ROOT / "system/probe.sh").read_bytes())
         self.assertTrue(self.read("USB-P0-fit.pdf").startswith(b"%PDF"))
         self.assertEqual(json.loads(self.read("geometry.json"))["profile"], "straight/wired-test")

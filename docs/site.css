@@ -51,7 +51,7 @@ nav a:hover,.sound:hover { color: var(--rust) }
 .eyebrow::before { content: ""; width: 25px; height: 7px; border-radius: 20px; background: #e47a42 }
 .eyebrow i { width: 3px; height: 3px; border-radius: 50%; background: currentColor }
 h1,h2 { font-weight: 650; letter-spacing: -.04em; line-height: 1.17 }
-h1 { margin: 25px 0 30px; font-size: clamp(58px,6vw,98px) }
+h1 { margin: 25px 0 30px; font-size: clamp(49px,5.55vw,90px) }
 h1 em { font: normal 1.07em/.94 var(--serif); letter-spacing: -.056em }
 h1 span { color: #cf5e28 }
 .lead { font-size: clamp(17px,1.34vw,21px); line-height: 1.82; color: #374c42; max-width: 43vw }
@@ -88,6 +88,8 @@ blockquote { margin-block: 15px; font-size: clamp(18px,1.5vw,22px); font-weight:
 }
 .playground { padding-block: clamp(55px,5vw,90px) }
 .tour { text-align: center }
+.demo-label { display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 11px; font-size: 13px; letter-spacing: .09em; font-weight: 600; color: var(--rust) }
+.demo-label i { width: 3px; height: 3px; background: currentColor; border-radius: 50% }
 .tour h2 { margin: 0 0 12px }
 .instruction { color: var(--body); font-size: 16px }
 .scenes { display: inline-flex; justify-content: center; margin: 26px auto 0; border-bottom: 1px solid #c9d3c6 }
@@ -171,7 +173,7 @@ canvas { cursor: pointer }
 #hand .weekly { display: flex; align-items: flex-end; gap: 8px; height: 69px; padding-top: 15px }
 .weekly i { width: 25%; display: grid; justify-items: center; position: relative; border-radius: 5px 5px 1px 1px; background: linear-gradient(#d5eadd,#77a791) }
 .weekly i::after { content: attr(data-value); position: absolute; bottom: 100%; font-size: 11px; font-style: normal; white-space: nowrap }
-.weekly i:nth-child(3) { background: var(--orange) }
+.weekly i.highest { background: var(--orange) }
 #hand .meter { background: #41665a; border-radius: 5px; overflow: hidden; height: 6px; flex: none }
 .meter i { display: block; width: 8%; height: 100%; background: var(--orange); transition: width .6s }
 #hand button.custom { background: transparent; text-align: center; color: #d5e7dc }
@@ -183,6 +185,20 @@ canvas { cursor: pointer }
 #hand .row { display: flex; gap: 8px }
 #hand .row button { text-align: center; flex: 1; padding: 8px 5px }
 #hand textarea { width: 100%; min-height: 94px; border-radius: 12px; color: var(--ink); font: inherit; resize: none; padding: 10px; border: 0 }
+#proof { background: #edece0 }
+.proof-grid { display: grid; grid-template-columns: 41% 51%; gap: 8%; padding-block: clamp(74px,7.5vw,120px) }
+.proof-intro>p:not(.eyebrow) { color: var(--body); font-size: 17px; max-width: 19em }
+.proof-intro .cta { width: fit-content; margin-top: 30px }
+.evidence { list-style: none; margin: 4px 0 0 9px; padding: 0 }
+.evidence li { position: relative; padding: 0 0 34px 37px; border-left: 1px solid #b5c5b7 }
+.evidence li:last-child { padding-bottom: 0; border-color: transparent }
+.evidence li::before { content: ""; position: absolute; width: 11px; height: 11px; left: -6px; top: 10px; border-radius: 50%; background: var(--pine); box-shadow: 0 0 0 6px #edece0 }
+.evidence .next::before { background: #dd6a34; box-shadow: 0 0 0 5px #edece0,0 0 0 6px #d88457 }
+.evidence h3 { font-size: clamp(18px,1.55vw,23px); font-weight: 600; line-height: 1.45 }
+.evidence p { color: var(--body); margin-top: 8px; line-height: 1.8; text-wrap: pretty }
+.evidence a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--rust); margin-top: 6px; font-size: 14px }
+.evidence a:hover { text-decoration: underline; text-underline-offset: .25em }
+.evidence svg { width: 14px; height: 14px }
 .questions { grid-template-columns: 35% 56%; align-items: start }
 .faq { border-top: 1px solid var(--line) }
 details { border-bottom: 1px solid var(--line) }
@@ -191,6 +207,7 @@ summary::-webkit-details-marker { display: none }
 summary::after { content: ""; flex: none; width: 17px; height: 17px; background: linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat }
 details[open] summary::after { background-size: 100% 1.5px,0 }
 summary:hover { color: var(--rust) }
+.faq p a { color: var(--rust); text-decoration: underline; text-underline-offset: .22em }
 .faq p { padding: 0 30px 27px 0; font-size: 16px }
 .foot { min-height: 112px; border-top: 1px solid var(--line); gap: 26px; color: var(--body); font-size: 14px }
 .foot span { margin-right: auto; font-size: 13px }
@@ -215,7 +232,7 @@ summary:hover { color: var(--rust) }
 @media(max-width:850px) {
   .bar { height: 70px }
   .hero { min-height: 490px }
-  h1 { font-size: 52px; margin: 16px 0 22px }
+  h1 { font-size: clamp(43px,5.9vw,50px); margin: 16px 0 22px }
   .hero-actions a { font-size: 14px }
   .hero-actions { gap: 13px }
   .story,.questions { padding-block: 70px }
@@ -246,14 +263,30 @@ summary:hover { color: var(--rust) }
   .hero-actions { margin-top: 23px; gap: 22px }
   .eyebrow { font-size: 12px; gap: 8px }
   .eyebrow::before { width: 20px; height: 6px }
-  h1 { font-size: clamp(46px,11.8vw,64px); margin: 16px 0 }
+  h1 { font-size: clamp(39px,11.8vw,64px); margin: 16px 0 }
   h1 span { margin-right: -.75em }
+  h1 { text-wrap: nowrap }
   .lead { margin-inline: auto; max-width: 23em; font-size: 16px; line-height: 1.76; text-wrap: pretty }
   .wide { display: none }
   .photo-label { right: 13px; bottom: 10px; font-size: 11px }
-  .story,.questions { grid-template-columns: 100%; padding-block: 63px; gap: 30px }
+  .story,#proof { background: #edece0 }
+.proof-grid { display: grid; grid-template-columns: 41% 51%; gap: 8%; padding-block: clamp(74px,7.5vw,120px) }
+.proof-intro>p:not(.eyebrow) { color: var(--body); font-size: 17px; max-width: 19em }
+.proof-intro .cta { width: fit-content; margin-top: 30px }
+.evidence { list-style: none; margin: 4px 0 0 9px; padding: 0 }
+.evidence li { position: relative; padding: 0 0 34px 37px; border-left: 1px solid #b5c5b7 }
+.evidence li:last-child { padding-bottom: 0; border-color: transparent }
+.evidence li::before { content: ""; position: absolute; width: 11px; height: 11px; left: -6px; top: 10px; border-radius: 50%; background: var(--pine); box-shadow: 0 0 0 6px #edece0 }
+.evidence .next::before { background: #dd6a34; box-shadow: 0 0 0 5px #edece0,0 0 0 6px #d88457 }
+.evidence h3 { font-size: clamp(18px,1.55vw,23px); font-weight: 600; line-height: 1.45 }
+.evidence p { color: var(--body); margin-top: 8px; line-height: 1.8; text-wrap: pretty }
+.evidence a { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: var(--rust); margin-top: 6px; font-size: 14px }
+.evidence a:hover { text-decoration: underline; text-underline-offset: .25em }
+.evidence svg { width: 14px; height: 14px }
+.questions { grid-template-columns: 100%; padding-block: 63px; gap: 30px }
   .story-copy { grid-row: 1 }
-  .playground { padding-block: clamp(22px,3.2vh,40px) }
+  .playground { padding-block: 32px }
+  .demo-label { font-size: 12px; margin-bottom: 6px }
   .story h2,h2 { margin: 14px 0 20px; font-size: clamp(30px,7.6vw,40px) }
   .story img { border-radius: 24px }
   .instruction { font-size: clamp(12px,3.5vw,15px); line-height: 1.6 }
@@ -274,6 +307,12 @@ summary:hover { color: var(--rust) }
   .tour h2 { font-size: 27px; margin: 0 0 6px }
   .stage figcaption { margin-top: 10px }
   #hand textarea { font-size: 16px }
+  .proof-grid { grid-template-columns: 100%; padding-block: 56px; gap: 36px }
+  .proof-intro h2 br { display: none }
+  .proof-intro>p:not(.eyebrow) { max-width: 24em; font-size: 16px }
+  .proof-intro .cta { margin-top: 20px; padding: 12px 21px; font-size: 15px }
+  .evidence li { padding: 0 0 26px 23px }
+  .evidence p { font-size: 15px }
   .questions { gap: 8px }
   .questions h2 br { display: none }
   .questions h2 { font-size: clamp(26px,7.5vw,35px) }
@@ -284,7 +323,9 @@ summary:hover { color: var(--rust) }
   .foot span { grid-column: 1/-1; grid-row: 2; font-size: 12px }
 }
 @media(max-width:370px) {
-  .hero-actions { gap: 16px }
+  .hero-actions { gap: 11px; font-size: 14px }
+  .cta { padding: 12px 16px; gap: 9px }
+  .hero .sound { font-size: 13px; gap: 4px }
   .scenes button { font-size: 12px }
   .instruction { font-size: 12px }
   #hand button.choice { min-height: 42px }
@@ -302,6 +343,7 @@ summary:hover { color: var(--rust) }
   .pair { margin-top: 32px }
 }
 @media(min-width:721px) and (max-height:820px) {
+  .demo-label { margin-bottom: 4px; font-size: 12px }
   .pair { margin-top: 20px; grid-template-columns:minmax(0,1fr) 16% 304px; max-width:970px }
   .device { width: 304px; padding: 26px 27px 20px; border-radius: 48px }
   .device::after { height: 9px; margin-top: 17px }
