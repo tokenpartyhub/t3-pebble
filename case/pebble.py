@@ -5,7 +5,10 @@ import json, math, sys
 import cadquery as cq
 import trimesh
 
-PROFILE=sys.argv[1] if len(sys.argv)>1 else 'return'
+# Importers build the straight USB prototype. Keep the original CLI defaults.
+PROFILE = 'straight'
+if __name__ == '__main__':
+    PROFILE = sys.argv[1] if len(sys.argv) > 1 else 'return'
 assert PROFILE in ('straight','loop','return')
 OUT = Path(__file__).resolve().parents[1] / 'output'
 if PROFILE!='return': OUT=OUT/PROFILE
@@ -126,6 +129,19 @@ def to_desk(obj):
     return (obj.mirror('XY').translate((0,H/2,0)).rotate((0,0,0),(1,0,0),90-tilt)
             .translate((0,pivot,floor+s*D)))
 
+def wired_parts():
+    """Only the two wired shells, in face-view drawing coordinates."""
+    if PROFILE != 'straight':
+        raise ValueError("The USB fitting pair requires the straight profile")
+    return {'front-usb': front(bench=True), 'rear-closed': rear(bench=True)}
+
+
+def wired_print_pose(name, part):
+    if name == 'rear-closed':
+        part = part.rotate((0,0,0),(1,0,0),180).translate((0,0,D))
+    return part.mirror('YZ')
+
+
 def export():
     assert abs(wx)+ww/2 < p.w/2-.6 and abs(wy-p.y)+wh/2 < p.h/2-.6
     out=OUT/'print'
@@ -184,9 +200,9 @@ def export():
     check.export(str(OUT/'clearances.step'))
     alt=OUT/'wired-test'
     if not small:alt.mkdir(parents=True,exist_ok=True)
-    for name,a in ([] if small else [('front-usb',front(True)),('rear-closed',rear(True).rotate((0,0,0),(1,0,0),180).translate((0,0,D)))]):
+    for name,part in ({} if small else wired_parts()).items():
+        a=wired_print_pose(name,part)
         assert a.val().isValid() and len(a.solids().vals())==1
-        a=a.mirror('YZ')
         target=str(alt/(name+'.stl'))
         cq.exporters.export(a,target,tolerance=.025,angularTolerance=.1)
         mesh=trimesh.load(target)
