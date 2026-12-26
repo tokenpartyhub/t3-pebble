@@ -58,6 +58,9 @@ static void render(void){
 @end
 int main(int argc,const char **argv){
     @autoreleasepool{
+        NSString *locale=NSProcessInfo.processInfo.environment[@"PEBBLE_LANG"];
+        if(!locale.length)locale=NSLocale.preferredLanguages.firstObject;
+        language(![locale.lowercaseString hasPrefix:@"zh"]);
         if(argc==2 && !strcmp(argv[1],"--check")){
             if(fread(frame(),1,T3_SIZE,stdin)!=T3_SIZE||receive(millis())<0)return 1;
             render();printf("T3 live, working=%d, pending=%d\n",frame()[4],frame()[5]);return 0;

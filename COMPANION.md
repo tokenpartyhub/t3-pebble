@@ -1,6 +1,8 @@
+[English](COMPANION.en.md) · **简体中文**
+
 # T3 Pebble 掌上助手
 
-[在线试玩](https://tokenpartyhub.github.io/t3-pebble/#demo) · [项目首页与硬件清单](README.md) · [装配说明](HARDWARE.md)
+[在线试玩](https://tokenpartyhub.github.io/t3-pebble/?lang=zh#demo) · [项目首页与硬件清单](README.zh-CN.md) · [装配说明](HARDWARE.md)
 
 这块屏可以放在桌角，也可以拿到手上。它把最需要你做判断的事放到前面。电脑必须继续运行 T3 和独立助手。出门断开连接后不能继续收发。
 
@@ -25,9 +27,11 @@ python3 -m venv .venv
 
 默认只读。Mac 上会打开独立窗口。想开放写入时关闭窗口，在最后一条命令末尾加 `--allow-send`。输入时可使用 Mac 实体键盘。中文显示默认用 macOS 的 Hiragino Sans GB 字体，也可以通过 `PEBBLE_FONT` 指向本机含中文的 TTF 或 TTC 字体。
 
+界面默认跟随 Mac 的首选语言。点首页上方的语言按钮可以临时切换。也可在启动命令前加 `PEBBLE_LANG=zh` 或 `PEBBLE_LANG=en`。语音草稿按当前界面语言转写。真实会话、选项和回复保持原文。
+
 ## 接到开发板
 
-1. 用原配固件和 5 V USB 供电，按[板端运行](README.md#板端运行)核对显示与触控。停止占用屏幕的示例程序和极简服务。掌上助手不要求板子运行 Python 或浏览器。
+1. 用原配固件和 5 V USB 供电，按[板端运行](README.zh-CN.md#板端运行)核对显示与触控。停止占用屏幕的示例程序和极简服务。掌上助手不要求板子运行 Python 或浏览器。
 2. 板端要有已配置的 SSH 服务。把命令中的 `pebble` 换成自己的 SSH 主机别名，或已验证的 `用户@板端IP`。在可信网络中先从板端串口等独立渠道核对主机密钥指纹，确保密钥登录可用。该账户需有屏幕、触摸和音频设备访问权限。不要把 SSH 或 UDP 转发到公网。
 3. 把[增量包](hardware/downloads/t3-pebble-rootfs.tar.gz)解压到电脑的空目录。使用板子已有的文件传输方式，把 `usr/bin/t3-pebble`、`usr/share/t3-pebble/notify.wav` 放进板端 `/tmp/`。在板端执行 `chmod +x /tmp/t3-pebble`。重启可能会清空临时目录。先验证触摸，必要时在板端启动环境设置 `PEBBLE_INPUT`、`PEBBLE_SWAP`、`PEBBLE_FLIP_X`、`PEBBLE_FLIP_Y`。
 4. 在 Mac 的仓库目录运行，先去掉 `--allow-send` 试读。停用时按 Ctrl+C。

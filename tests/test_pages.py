@@ -29,21 +29,29 @@ class Links(HTMLParser):
 
 class TestPages(unittest.TestCase):
     def test_local_links(self):
-        page = Links()
-        page.feed((SITE / 'index.html').read_text())
-        for url in page.targets:
-            if url.netloc:
-                continue
-            if url.fragment:
-                self.assertIn(url.fragment, page.ids)
-            if url.path:
-                self.assertFalse(url.path.startswith('/'), url.path)
-                self.assertTrue((SITE / url.path).is_file(), url.path)
-        for doc in ['README.md', 'HARDWARE.md', 'COMPANION.md']:
-            for ref in re.findall(r'\]\(([^)]+)\)', (ROOT / doc).read_text()):
+        pages = []
+        for source in (SITE / 'index.html', SITE / 'en/index.html'):
+            page = Links()
+            page.feed(source.read_text())
+            pages.append(page)
+            for url in page.targets:
+                if url.netloc:
+                    continue
+                if url.fragment:
+                    self.assertIn(url.fragment, page.ids)
+                if url.path:
+                    self.assertFalse(url.path.startswith('/'), url.path)
+                    target = (source.parent / url.path).resolve()
+                    if target.is_dir():
+                        target /= 'index.html'
+                    self.assertTrue(target.is_relative_to(SITE) and target.is_file(), url.path)
+        self.assertEqual(pages[0].ids, pages[1].ids)
+        guides = list(ROOT.glob('*.md')) + list((KIT / 'first-print').glob('*.md'))
+        for doc in guides:
+            for ref in re.findall(r'\]\(([^)]+)\)', doc.read_text()):
                 url = urlsplit(ref)
                 if not url.netloc and url.path:
-                    self.assertTrue((ROOT / url.path.replace('%20',' ')).is_file(), ref)
+                    self.assertTrue((doc.parent / url.path.replace('%20',' ')).is_file(), ref)
 
     def test_site_assets(self):
         for asset in ['ui.wasm', 'notify.wav', 'OFL.txt']:
@@ -61,8 +69,11 @@ class TestPages(unittest.TestCase):
             self.assertIsNone(cases.testzip())
             self.assertEqual(cases.read('CERN-OHL-P-2.0.txt'), (ROOT / 'case/LICENSE').read_bytes())
             self.assertEqual(cases.read('NOTICE'), (ROOT / 'case/NOTICE').read_bytes())
-            self.assertEqual(cases.read('fit.pdf'), (KIT / 'fit.pdf').read_bytes())
-            self.assertEqual(cases.read('HARDWARE.md'), (ROOT / 'HARDWARE.md').read_bytes())
+            for suffix in ['', '.en']:
+                pdf = 'fit' + suffix + '.pdf'
+                guide = 'HARDWARE' + suffix + '.md'
+                self.assertEqual(cases.read(pdf), (KIT / pdf).read_bytes())
+                self.assertEqual(cases.read(guide), (ROOT / guide).read_bytes())
             for variant, height in [('straight', 140), ('return', 116), ('loop', 106)]:
                 dimensions = json.loads(cases.read(variant + '/dimensions.json'))
                 self.assertEqual(dimensions['shell'], [78, height, 27])

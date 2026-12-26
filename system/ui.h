@@ -11,6 +11,7 @@ struct Timer {
 };
 extern struct Timer ui;
 unsigned int *pixels(void);
+void language(int en);
 void press(int x, int y, unsigned int ms);
 void metrics(int cpu, int ram, int disk);
 #define T3_SIZE 42

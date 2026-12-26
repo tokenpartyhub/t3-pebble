@@ -39,7 +39,8 @@ def pages():
     copyfile(ROOT / 'build/ui.wasm', SITE / 'ui.wasm')
     copyfile(ROOT / 'system/OFL.txt', SITE / 'OFL.txt')
     copyfile(OUT / 'bin/notify.wav', SITE / 'notify.wav')
-    copyfile(OUT / 'pdf/fit.pdf', KIT / 'fit.pdf')
+    for name in ('fit.pdf', 'fit.en.pdf'):
+        copyfile(OUT / 'pdf' / name, KIT / name)
     copyfile(ARM, downloads / ARM.name)
     case_zip = downloads / 't3-pebble-cases.zip'
     with zipfile.ZipFile(case_zip, 'w') as z:
@@ -47,11 +48,13 @@ def pages():
             item = zipfile.ZipInfo(name)
             item.external_attr = 0o100644 << 16
             z.writestr(item, path.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
-        add('HARDWARE.md', ROOT / 'HARDWARE.md')
+        for name in ('HARDWARE.md', 'HARDWARE.en.md'):
+            add(name, ROOT / name)
         add('LICENSE', ROOT / 'LICENSE')
         add('CERN-OHL-P-2.0.txt', ROOT / 'case/LICENSE')
         add('NOTICE', ROOT / 'case/NOTICE')
-        add('fit.pdf', KIT / 'fit.pdf')
+        for name in ('fit.pdf', 'fit.en.pdf'):
+            add(name, KIT / name)
         for variant in ['straight', 'return', 'loop']:
             folder = OUT if variant == 'return' else OUT / variant
             files = ['pebble.step','clearances.step','dimensions.json',
@@ -60,7 +63,7 @@ def pages():
                 files += ['wired-test/front-usb.stl','wired-test/rear-closed.stl']
             for name in files:
                 add(variant + '/' + name, folder / name)
-    files = [KIT / 'fit.pdf', downloads / ARM.name, case_zip,
+    files = [KIT / 'fit.pdf', KIT / 'fit.en.pdf', downloads / ARM.name, case_zip,
              KIT / 'first-print/Pebble-USB-P0.zip']
     (KIT / 'SHA256SUMS').write_text(''.join(
         f'{sha256(f.read_bytes()).hexdigest()}  {f.relative_to(KIT)}\n' for f in files))

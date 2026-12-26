@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="language.js?v=7"></script>
+  <link rel="alternate" hreflang="zh-CN" href="https://tokenpartyhub.github.io/t3-pebble/?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://tokenpartyhub.github.io/t3-pebble/en/">
+  <link rel="alternate" hreflang="x-default" href="https://tokenpartyhub.github.io/t3-pebble/">
   <title>T3 Pebble · 你在等 AI，AI 也在等你。</title>
   <meta name="description" content="T3 Pebble 是一款为 T3 Code 打造的开源触屏原型。离开电脑时，看看哪个任务需要你，回答问题，再核对结果。">
   <meta name="theme-color" content="#faf8f1">
@@ -12,15 +16,15 @@
   <meta property="og:title" content="T3 Pebble · 你在等 AI，AI 也在等你。">
   <meta property="og:description" content="同一份月报，两个答案。试着回答一个问题，看看你的决定怎样改变 AI 的工作结果。">
   <meta property="og:url" content="https://tokenpartyhub.github.io/t3-pebble/">
-  <meta property="og:image" content="https://tokenpartyhub.github.io/t3-pebble/images/oak.jpg?v=6">
+  <meta property="og:image" content="https://tokenpartyhub.github.io/t3-pebble/images/oak.jpg?v=7">
   <meta property="og:image:alt" content="T3 Pebble 概念效果图，屏幕显示两个会话工作中、一个在等你回答">
   <meta property="og:image:width" content="1672">
   <meta property="og:image:height" content="941">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="pebble.svg?v=6">
-  <link rel="stylesheet" href="site.css?v=6">
-  <script defer src="site.js?v=6"></script>
-  <script defer src="companion.js?v=6"></script>
+  <link rel="icon" href="pebble.svg?v=7">
+  <link rel="stylesheet" href="site.css?v=7">
+  <script defer src="site.js?v=7"></script>
+  <script defer src="companion.js?v=7"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -31,19 +35,22 @@
   </svg>
   <header>
     <div class="wrap bar">
-      <a href="#top" class="brand"><img width="36" height="36" src="pebble.svg?v=6" alt="">T3 Pebble</a>
+      <a href="#top" class="brand"><img width="36" height="36" src="pebble.svg?v=7" alt="">T3 Pebble</a>
       <nav aria-label="主导航">
         <a href="#demo">试用小屏</a>
         <a href="#story">为什么用它</a>
         <a href="#proof">原型进展</a>
       </nav>
-      <a class="github" href="https://github.com/tokenpartyhub/t3-pebble">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <div class="actions">
+        <a class="language" data-language="en" lang="en" hreflang="en" href="en/">English</a>
+        <a class="github" href="https://github.com/tokenpartyhub/t3-pebble">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
     </div>
   </header>
   <main>
     <section class="hero" aria-labelledby="title">
       <div class="hero-photo">
-        <img src="images/oak.jpg?v=6" alt="米白色的 T3 Pebble 坐在墨绿色底座上，显示两个任务工作中，一个在等你回答" width="1672" height="941" fetchpriority="high">
+        <img src="images/oak.jpg?v=7" alt="米白色的 T3 Pebble 坐在墨绿色底座上，显示两个任务工作中，一个在等你回答" width="1672" height="941" fetchpriority="high">
         <a href="#demo" class="signal" aria-label="在小屏上回答新提问"></a>
         <span class="photo-label">外观概念图</span>
       </div>
@@ -107,7 +114,7 @@
     </section>
     <section id="story" class="story wrap">
       <figure>
-        <img src="images/latte.jpg?v=6" width="1254" height="1254" loading="lazy" alt="咖啡杯旁，手里的 T3 Pebble 正在询问月报要导出成哪种格式">
+        <img src="images/latte.jpg?v=7" width="1254" height="1254" loading="lazy" alt="咖啡杯旁，手里的 T3 Pebble 正在询问月报要导出成哪种格式">
         <figcaption class="photo-label">使用场景示意</figcaption>
       </figure>
       <div class="story-copy">
@@ -178,16 +185,17 @@
         </details>
         <details>
           <summary>体验里的任务会真的发出去吗？</summary>
-          <p>不会。网页不会连接你的 T3 Code。示例里的数字由浏览器根据选项计算，手写回答只作预览。输入留在当前页面，刷新后清空。</p>
+          <p>不会。网页不会连接你的 T3 Code。示例里的数字由浏览器根据选项计算，手写回答只作预览。输入留在当前页面，刷新或切换语言后清空。</p>
         </details>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap foot">
-      <a class="brand" href="#top"><img src="pebble.svg?v=6" width="32" height="32" alt="">T3 Pebble</a>
+      <a class="brand" href="#top"><img src="pebble.svg?v=7" width="32" height="32" alt="">T3 Pebble</a>
       <span>独立开发，与 T3 Code 官方无隶属关系</span>
       <a href="https://github.com/tokenpartyhub/t3-pebble">项目源码 <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a data-language="auto" href="./">跟随系统语言</a>
       <a href="OFL.txt">字体许可</a>
     </div>
   </footer>

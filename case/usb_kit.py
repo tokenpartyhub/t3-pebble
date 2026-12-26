@@ -122,13 +122,16 @@ def build():
 
 def bundle():
     """Package the verified plate and notices without needing to re-slice."""
-    shutil.copyfile(KIT / "README.md", PACKAGE / "README.md")
+    report = json.loads((PACKAGE / "slice.json").read_text())
+    sheet(PROJECT, PACKAGE / "USB-P0-fit.en.pdf", report["grams"], report["seconds"], english=True)
+    for name in ("README.md", "README.en.md"):
+        shutil.copyfile(KIT / name, PACKAGE / name)
     shutil.copyfile(ROOT / "LICENSE", PACKAGE / "LICENSE")
     shutil.copyfile(ROOT / "case/LICENSE", PACKAGE / "CERN-OHL-P-2.0.txt")
     shutil.copyfile(ROOT / "case/NOTICE", PACKAGE / "NOTICE")
     shutil.copyfile(ROOT / "system/probe.sh", PACKAGE / "probe.sh")
     # Never package temporary G-code, other profiles, fixtures or component envelopes.
-    files = ["README.md", "LICENSE", "CERN-OHL-P-2.0.txt", "NOTICE",
+    files = ["README.md", "README.en.md", "USB-P0-fit.en.pdf", "LICENSE", "CERN-OHL-P-2.0.txt", "NOTICE",
              "USB-P0-fit.pdf", PROJECT.name, "slice.json", "geometry.json", "probe.sh",
              "STL/front-usb.stl", "STL/rear-closed.stl", "STEP/assembled.step",
              "STEP/front-usb.step", "STEP/rear-closed.step"]

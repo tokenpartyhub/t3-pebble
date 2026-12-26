@@ -1,6 +1,9 @@
 #include "ui.h"
 #include "glyphs.inc"
 typedef unsigned int U;
+static int english;
+void language(int en){english=!!en;}
+#define TEXT(zh,en) (english ? (en) : (zh))
 static U fb[WIDTH*HEIGHT];
 struct Timer ui={.minutes=25, .left_ms=1500000};
 static int values[3]={-1,-1,-1};
@@ -230,7 +233,7 @@ static void header(const char *title){
     }else{circle(429,49,19,mint);circle(437,40,17,bg);}
 }
 static void nav(void){
-    const char *names[]={"会话","时钟","计时","状态"};
+    const char *names[]={TEXT("会话","Tasks"),TEXT("时钟","Clock"),TEXT("计时","Timer"),TEXT("状态","Status")};
     span(29,451,687,sheet);span(29,451,688,sheet);
     for(int i=0;i<4;i++){
         int x=60+i*120,y=725;
@@ -259,25 +262,25 @@ static void home(int date,int weekday,int hour,int minute){
     vista();
     digits(151,hour,minute,150);
     if(date>=20240101){
-        const char *week[]={"周日","周一","周二","周三","周四","周五","周六"};
+        const char *week[]={TEXT("周日","Sun"),TEXT("周一","Mon"),TEXT("周二","Tue"),TEXT("周三","Wed"),TEXT("周四","Thu"),TEXT("周五","Fri"),TEXT("周六","Sat")};
         int m=date/100%100,d=date%100;
         char md[]={'0'+m/10,'0'+m%10,' ', '/', ' ','0'+d/10,'0'+d%10,0};
         label(185,245,md,mint);circle(263,245,3,coral);label(316,245,week[weekday],mint);
-    }else label(240,248,"请先校时",coral);
+    }else label(240,248,TEXT("请先校时","Set the clock"),coral);
     box(28,552,424,99,30,coral);
     tri(108,584,108,618,134,601,bg);
     if(ui.stage==READY){
-        label(198,601,ui.minutes==5?"休息":"专注",bg);
-        num(307,601,ui.minutes," 分钟",bg);
+        label(198,601,ui.minutes==5?TEXT("休息","Break"):TEXT("专注","Focus"),bg);
+        num(307,601,ui.minutes,TEXT(" 分钟"," min"),bg);
     }else{
-        label(198,601,ui.stage==PAUSED?"暂停中":"计时中",bg);
-        num(325,601,(ui.left_ms+59999)/60000," 分钟",bg);
+        label(198,601,ui.stage==PAUSED?TEXT("暂停中","Paused"):TEXT("计时中","Timing"),bg);
+        num(325,601,(ui.left_ms+59999)/60000,TEXT(" 分钟"," min"),bg);
     }
 }
 static void timer(void){
     int total=ui.minutes*60000, sec=(ui.left_ms+999)/1000;
     int done=ui.stage==FINISHED;
-    header(done?"计时结束":ui.minutes==5?"休息一下":"专注计时");
+    header(done?TEXT("计时结束","Time is up"):ui.minutes==5?TEXT("休息一下","Take a break"):TEXT("专注计时","Focus timer"));
     for(int i=0;i<120;i++){
         int j=(i+1)%120;
         line(240+dial[i][0],280+dial[i][1],240+dial[j][0],280+dial[j][1],5,
@@ -286,35 +289,36 @@ static void timer(void){
     if(done){
         circle(240,221,45,coral);
         line(219,220,235,236,5,bg);line(235,236,262,207,5,bg);
-        label(240,309,ui.minutes==5?"休息结束":"专注完成",fg);
+        label(240,309,ui.minutes==5?TEXT("休息结束","Break over"):TEXT("专注完成","Focus complete"),fg);
     }else{
-        label(240,196,ui.stage==PAUSED?"已暂停":ui.stage==RUNNING?"剩余时间":"准备开始",mint);
+        label(240,196,ui.stage==PAUSED?TEXT("已暂停","Paused"):ui.stage==RUNNING?TEXT("剩余时间","Time left"):TEXT("准备开始","Ready"),mint);
         digits(279,sec/60,sec%60,110);
     }
-    num(240,done?368:364,ui.count," 次专注",mint);
+    num(240,done?368:364,ui.count,TEXT(" 次专注",ui.count==1?" focus session":" focus sessions"),mint);
     if(ui.stage==READY){
         for(int i=0;i<3;i++){
             int x=28+145*i;
             box(x,465,134,76,24,sheet);
-            num(x+67,503,lengths[i]," 分",ui.minutes==lengths[i]?coral:fg);
+            num(x+67,503,lengths[i],TEXT(" 分"," min"),ui.minutes==lengths[i]?coral:fg);
         }
-        button(28,424,ui.minutes==5?"开始休息":"开始专注",1);
+        button(28,424,ui.minutes==5?TEXT("开始休息","Start break"):TEXT("开始专注","Start focus"),1);
     }else{
-        button(28,158,done?"返回":"重置",0);
-        button(198,254,done?(ui.minutes==5?"专注 25 分钟":"休息 5 分钟"):ui.stage==PAUSED?"继续":"暂停",1);
+        button(28,158,done?TEXT("返回","Back"):TEXT("重置","Reset"),0);
+        button(198,254,done?(ui.minutes==5?TEXT("专注 25 分钟","Focus 25 min"):TEXT("休息 5 分钟","Break 5 min")):ui.stage==PAUSED?TEXT("继续","Resume"):TEXT("暂停","Pause"),1);
     }
 }
 static void status(void){
-    header("设备状态");
-    const char *titles[]={"处理器","内存","存储"};
-    label(240,141,"本机资源占用",fg);
+    header(TEXT("设备状态","Status"));
+    const char *titles[]={TEXT("处理器","CPU"),TEXT("内存","RAM"),TEXT("存储","Disk")};
+    box(28,104,424,76,24,sheet);
+    label(240,142,TEXT("语言 · English","Language · 中文"),fg);
     for(int i=0;i<3;i++){
         int y=223+111*i;
         label(76,y,titles[i],mint);num(390,y,values[i],"%",fg);
         box(31,y+36,418,16,8,sheet);
         if(values[i]>0)box(31,y+36,max(16,418*values[i]/100),16,8,values[i]>85?coral:mint);
     }
-    button(28,424,silent?"提示音已关 · 点击开启":"提示音已开 · 点击关闭",0);
+    button(28,424,silent?TEXT("提示音已关 · 点击开启","Sound off · Tap to unmute"):TEXT("提示音已开 · 点击关闭","Sound on · Tap to mute"),0);
 }
 void metrics(int cpu,int ram,int disk){
     int next[]={cpu,ram,disk};
@@ -331,28 +335,28 @@ static void big(int cx,int n,U color){
 static void agent(void){
     header("T3 Code");
     circle(270,50,6,connected?0x88deb1:coral);
-    label(331,50,connected?"已连接":"未连接",mint);
+    label(331,50,connected?TEXT("已连接","Online"):TEXT("未连接","Offline"),mint);
     if(list_page>=0){
         for(int i=0;i<4;i++){
             int j=i+list_page*4;if(j>=32||!rows[j])break;
             int id=rows[j]&127,y=155+i*106;
             char code[]={'#','0'+id/10,'0'+id%10,0};
             box(28,y-46,424,92,22,sheet);
-            label(98,y,code,fg);label(338,y,rows[j]&128?"等你回答":"工作中",rows[j]&128?coral:mint);
+            label(98,y,code,fg);label(338,y,rows[j]&128?TEXT("等你回答","Waiting"):TEXT("工作中","Working"),rows[j]&128?coral:mint);
         }
-        button(28,199,"返回",0);
+        button(28,199,TEXT("返回","Back"),0);
         int more=(list_page+1)*4<min(32,busy+ask);
-        button(241,211,more?"下一页":"第一页",1);
+        button(241,211,more?TEXT("下一页","Next"):TEXT("第一页","First"),1);
         return;
     }
     vista();
     big(122,connected?busy:-1,fg);big(358,connected?ask:-1,ask?coral:fg);
     box(239,132,2,105,1,sheet);
-    label(122,245,"工作中",mint);label(358,245,"等你回答",ask?coral:mint);
-    if(alert)button(28,424,"有新提问 · 知道了",1);
-    else if(!connected)label(240,601,"等待电脑连接",mint);
-    else if(!busy&&!ask)label(240,601,"暂无工作会话",mint);
-    else button(28,424,busy+ask>32?"查看前 32 个会话":"查看会话",ask!=0);
+    label(122,245,TEXT("工作中","Working"),mint);label(358,245,TEXT("等你回答","Waiting"),ask?coral:mint);
+    if(alert)button(28,424,TEXT("有新提问 · 知道了","New question · Got it"),1);
+    else if(!connected)label(240,601,TEXT("等待电脑连接","Waiting for computer"),mint);
+    else if(!busy&&!ask)label(240,601,TEXT("暂无工作会话","No active sessions"),mint);
+    else button(28,424,busy+ask>32?TEXT("查看前 32 个会话","First 32 tasks"):TEXT("查看会话","View tasks"),ask!=0);
 }
 static void tick(U ms){
     if(ui.stage!=RUNNING)return;
@@ -383,6 +387,7 @@ void press(int x,int y,U ms){
     }
     if(ui.page==AGENT)return;
     if(ui.page==STATUS){
+        if(y>=104&&y<180&&x>=28&&x<452)language(!english);
         if(y>=552&&y<651&&x>=28&&x<452)silent=!silent;
         return;
     }
@@ -416,6 +421,6 @@ void draw(U ms,int date,int weekday,int hour,int minute){
     if(ui.page==FOCUS)timer();
     if(ui.page==STATUS)status();
     if(ui.stage!=FINISHED||ui.page!=FOCUS)nav();
-    else label(240,738,"点击上方按钮继续",mint);
+    else label(240,738,TEXT("点击上方按钮继续","Tap a button above"),mint);
     if(ui.night) for(int i=0;i<WIDTH*HEIGHT;i++)fb[i]=blend(0,fb[i],146);
 }

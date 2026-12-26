@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../language.js?v=7"></script>
+  <link rel="alternate" hreflang="zh-CN" href="https://tokenpartyhub.github.io/t3-pebble/?lang=zh">
+  <link rel="alternate" hreflang="en" href="https://tokenpartyhub.github.io/t3-pebble/en/">
+  <link rel="alternate" hreflang="x-default" href="https://tokenpartyhub.github.io/t3-pebble/">
+  <title>T3 Pebble · What if your AI is waiting for you?</title>
+  <meta name="description" content="An open-source touchscreen for T3 Code. See which AI agent needs you, answer a question and check the result without reaching for your phone. Try the interactive prototype.">
+  <meta name="theme-color" content="#faf8f1">
+  <link rel="canonical" href="https://tokenpartyhub.github.io/t3-pebble/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="T3 Pebble · What if your AI is waiting for you?">
+  <meta property="og:description" content="One question changes the outcome of a sales report. Try both answers on the virtual Pebble and see the difference.">
+  <meta property="og:url" content="https://tokenpartyhub.github.io/t3-pebble/en/">
+  <meta property="og:image" content="https://tokenpartyhub.github.io/t3-pebble/images/oak-en.jpg?v=7">
+  <meta property="og:image:alt" content="T3 Pebble concept render showing two agents working and one waiting for an answer">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../pebble.svg?v=7">
+  <link rel="stylesheet" href="../site.css?v=7">
+  <script defer src="../site.js?v=7"></script>
+  <script defer src="../companion.js?v=7"></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a9 9 0 1 1 1.5 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand"><img width="36" height="36" src="../pebble.svg?v=7" alt="">T3 Pebble</a>
+      <nav aria-label="Main navigation">
+        <a href="#demo">Try it</a>
+        <a href="#story">Why Pebble</a>
+        <a href="#proof">Progress</a>
+      </nav>
+      <div class="actions">
+        <a class="language" data-language="zh" lang="zh-CN" hreflang="zh-CN" href="../?lang=zh">中文</a>
+        <a class="github" href="https://github.com/tokenpartyhub/t3-pebble">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-photo">
+        <img src="../images/oak-en.jpg?v=7" alt="A cream T3 Pebble on a green stand shows two tasks running and one waiting for an answer" width="1672" height="941" fetchpriority="high">
+        <a href="#demo" class="signal" aria-label="Answer a question on Pebble"></a>
+        <span class="photo-label">Concept render</span>
+      </div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="eyebrow">T3 Pebble <i></i> Open-source prototype for T3 Code</p>
+          <h1 id="title">Waiting for AI?<br>It’s waiting for <em>you</em><span>.</span></h1>
+          <p class="lead">Three AI agents are running. One needs a decision. Pebble shows you the question. Tap an answer and confirm to keep work moving, without reaching for your phone.</p>
+          <div class="hero-actions">
+            <a class="cta" href="#demo">Try the demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="sound" href="#proof">What works today <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="wrap playground">
+        <div class="tour">
+          <p class="demo-label">Interactive demo <i></i> Sample data</p>
+          <h2 id="demo-title">Which week had the highest sales?</h2>
+          <p class="instruction">Choose how to handle refunds. Then try the other answer.</p>
+          <div class="scenes" role="group" aria-label="Choose a demo">
+            <button data-scene="ask" aria-pressed="true">Answer</button>
+            <button data-scene="progress" aria-pressed="false">Progress</button>
+            <button data-scene="done" aria-pressed="false">Results</button>
+            <button data-scene="idea" aria-pressed="false">New task</button>
+            <button data-scene="quiet" aria-pressed="false">Alerts</button>
+          </div>
+        </div>
+        <div class="pair" data-state="ask" data-direction="out">
+          <div class="computer">
+            <div class="window-bar"><i></i><i></i><i></i><strong>T3 Code</strong></div>
+            <div class="session">
+              <div class="agent-heading">
+                <span class="agent-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div><p class="session-label">Agent</p><h3 id="job">Monthly sales</h3></div>
+                <span id="phase">Waiting</span>
+              </div>
+              <div class="session-content">
+                <p id="prompt"></p>
+                <div id="activity"></div>
+              </div>
+              <p id="sync" role="status"></p>
+            </div>
+          </div>
+          <div class="stream" aria-hidden="true"><i></i><i></i><i></i></div>
+          <figure class="stage">
+            <div class="device">
+              <div id="hand" role="group" aria-label="Interactive T3 Pebble">
+                <p>Enable JavaScript to try Pebble.</p>
+              </div>
+              <canvas hidden width="480" height="800" aria-label="Alerts demo. Tap to switch between tasks, clock, timer and status."></canvas>
+            </div>
+            <figcaption>
+              <button id="reset" type="button"><svg aria-hidden="true"><use href="#restart"/></svg>Start over</button>
+              <span id="notice" class="sr-only" role="status"></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section id="story" class="story wrap">
+      <figure>
+        <img src="../images/latte-en.jpg?v=7" width="1254" height="1254" loading="lazy" alt="A hand holds Pebble next to a cup of coffee. The screen asks how to export the report.">
+        <figcaption class="photo-label">Concept render</figcaption>
+      </figure>
+      <div class="story-copy">
+        <p class="eyebrow">Away from your desk</p>
+        <h2>A quick answer<br>over coffee.</h2>
+        <p>You’ve put three AI agents to work. One is running tests. Another is updating a page. The third pauses halfway through the monthly report.</p>
+        <blockquote>“How should I export the report?”</blockquote>
+        <p>Tap Excel, then confirm. Two taps send your answer back to the right session. No unlocking your phone, scrolling through a chat or speaking out loud.</p>
+        <button type="button" id="listen" class="listen">
+          <svg aria-hidden="true"><use href="#sound"/></svg>
+          <span>Play alert sound</span>
+        </button>
+        <span id="sound-status" role="status"></span>
+      </div>
+    </section>
+    <section id="proof" aria-labelledby="proof-title">
+      <div class="wrap proof-grid">
+        <div class="proof-intro">
+          <p class="eyebrow">Progress</p>
+          <h2 id="proof-title">What works<br>today?</h2>
+          <p>On a Mac with T3 Code, you can already try the read-only panel with your own projects.</p>
+          <a class="cta" href="https://github.com/tokenpartyhub/t3-pebble/blob/main/COMPANION.en.md">Try it on Mac <svg aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+        <ol class="evidence">
+          <li>
+            <h3>Live sessions on a Mac</h3>
+            <p>The Mac panel lists sessions in your chosen project, highlights open questions and shows the latest reply alongside the original goal. It starts in read-only mode.</p>
+            <a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/bridge/companion.py">Explore the integration <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </li>
+          <li>
+            <h3>A real question triggered a hardware alert</h3>
+            <p>Pebble’s Mac panel sent the number of pending questions to a separate device, the Toki prototype. When the user replied on the computer, the count on Toki dropped from one to zero.</p>
+            <a href="https://tokenpartyhub.github.io/toki-site/#progress">See the Toki test <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </li>
+          <li class="next">
+            <h3>Next up, a reply from Pebble itself</h3>
+            <p>The first enclosure is sliced and awaiting its first print. The next test is to answer on a physical Pebble and verify that the waiting session resumes.</p>
+            <a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/hardware/first-print/README.en.md">Get the enclosure files and fit guide <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="connect" class="wrap questions">
+      <div>
+        <p class="eyebrow">FAQ</p>
+        <h2>Why another<br>screen?</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Can’t my phone do this?</summary>
+          <p>For an occasional question, a phone works well. When several agents run at once, a dedicated screen keeps each unanswered question in sight. We plan to have the same people try both devices, measure the time from question to resumed work and see who keeps Pebble on their desk.</p>
+        </details>
+        <details>
+          <summary>Where do the agents run when I step away?</summary>
+          <p>T3 Code keeps running on your computer. Pebble is designed to connect over the same local network. Your monitor can be off, but the computer needs to stay awake with T3 Code and the companion panel running.</p>
+        </details>
+        <details>
+          <summary>What can I answer on Pebble?</summary>
+          <p>The prototype handles one question at a time. With sending enabled, choose or type an answer, review the original question and confirm. Approvals and multi-question forms stay on your computer. Replies and new sessions have been tested in simulation.</p>
+        </details>
+        <details>
+          <summary>What can people nearby see?</summary>
+          <p>The full panel shows session titles, questions and reply excerpts. Alerts mode shows only counts and temporary IDs. In that mode, answer on your computer.</p>
+        </details>
+        <details>
+          <summary>Can I build one?</summary>
+          <p>The software is available under MIT and the enclosure under CERN-OHL-P-2.0. Start with the read-only Mac panel, or print the full-scale template to check your board and screen. <a href="https://github.com/tokenpartyhub/t3-pebble/blob/main/CONTRIBUTING.en.md">How to contribute</a></p>
+        </details>
+        <details>
+          <summary>Does the demo send anything?</summary>
+          <p>No. The demo runs in this tab without connecting to T3 Code. Your browser calculates the sales figures for each preset choice. Typed replies are previews only. Reloading or changing languages clears your input.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top"><img src="../pebble.svg?v=7" width="32" height="32" alt="">T3 Pebble</a>
+      <span>An independent project, unaffiliated with T3 Code</span>
+      <a href="https://github.com/tokenpartyhub/t3-pebble">Source <svg aria-hidden="true"><use href="#external"/></svg></a>
+      <a data-language="auto" href="../">Use device language</a>
+      <a href="../OFL.txt">Font license</a>
+    </div>
+  </footer>
+</body>
+</html>

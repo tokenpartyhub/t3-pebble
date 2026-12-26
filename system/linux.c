@@ -242,6 +242,11 @@ static void panel(int input){
     }
 }
 int main(int argc,char **argv){
+    const char *locale=getenv("PEBBLE_LANG");
+    if(!locale||!*locale)locale=getenv("LC_ALL");
+    if(!locale||!*locale)locale=getenv("LC_MESSAGES");
+    if(!locale||!*locale)locale=getenv("LANG");
+    language(locale && *locale && strncmp(locale,"zh",2)!=0);
     remote_panel=argc==2&&!strcmp(argv[1],"--panel");
     if(argc>1&&!remote_panel)return 2;
     int input=find_touch();

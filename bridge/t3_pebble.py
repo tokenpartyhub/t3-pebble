@@ -69,22 +69,31 @@ class Summary:
         return head+self.nonce.to_bytes(4,'big')+bytes(rows).ljust(32,b'\0'),fresh
 
 def main():
-    p=argparse.ArgumentParser(description='T3 Code → T3 Pebble，仅读工作状态和待答标记')
+    if __package__:
+        from .language import prefer_english
+    else:
+        from language import prefer_english
+    english = prefer_english()
+
+    def local(zh, en):
+        return en if english else zh
+
+    p=argparse.ArgumentParser(description=local('T3 Code → T3 Pebble，仅读工作状态和待答标记', 'T3 Code → T3 Pebble · Read-only task and question counts'))
     p.add_argument('--db',type=Path,default=DB)
-    p.add_argument('--board',type=ipaddress.IPv4Address,help='板子在可信局域网中的 IPv4')
-    p.add_argument('--pipe',action='store_true',help='将二进制摘要交给本机窗口')
-    p.add_argument('--once',action='store_true',help='读取一次后退出')
-    p.add_argument('--sound',action='store_true',help='新提问时让 Mac 播放一次提示音')
-    p.add_argument('--demo',action='store_true',help='仅发模拟状态，不读取 T3')
+    p.add_argument('--board',type=ipaddress.IPv4Address,help=local('板子在可信局域网中的 IPv4', 'Board IPv4 address on a trusted LAN'))
+    p.add_argument('--pipe',action='store_true',help=local('将二进制摘要交给本机窗口', 'Pipe binary status packets to the local window'))
+    p.add_argument('--once',action='store_true',help=local('读取一次后退出', 'Read once and exit'))
+    p.add_argument('--sound',action='store_true',help=local('新提问时让 Mac 播放一次提示音', 'Play a Mac chime for each new question'))
+    p.add_argument('--demo',action='store_true',help=local('仅发模拟状态，不读取 T3', 'Send simulated data without accessing T3'))
     args=p.parse_args()
     if args.board and (not args.board.is_private or args.board.is_multicast or args.board.is_unspecified):
-        p.error('仅支持内网或回环 IPv4')
+        p.error(local('仅支持内网或回环 IPv4', 'Use a private or loopback IPv4 address'))
     snd=shutil.which('afplay') if args.sound else None
-    if args.sound and not snd:p.error('找不到 afplay')
+    if args.sound and not snd:p.error(local('找不到 afplay', 'afplay not found'))
     root=Path(__file__).resolve().parents[1]
     tone=root/'output/bin/notify.wav'
     if not tone.is_file():tone=root/'docs/notify.wav'
-    if snd and not tone.is_file():p.error('缺少提示音，请先执行 make output/bin/notify.wav')
+    if snd and not tone.is_file():p.error(local('缺少提示音，请先执行 make output/bin/notify.wav', 'Missing tone. Run make output/bin/notify.wav first.'))
     state=Summary()
     start=time.monotonic()
     previous=None
@@ -102,7 +111,9 @@ def main():
                 sys.stdout.buffer.write(packet)
                 sys.stdout.buffer.flush()
             elif packet!=previous:
-                print(f'{"模拟" if args.demo else "T3"} · 工作中 {packet[4]} · 等你回答 {packet[5]}',flush=True)
+                source = local('模拟', 'Demo') if args.demo else 'T3'
+                print(source, local(f'· 工作中 {packet[4]} · 等你回答 {packet[5]}',
+                                    f'· Working {packet[4]} · Waiting {packet[5]}'), flush=True)
             previous=packet
             if fresh and snd:
                 subprocess.Popen([snd,'-v','0.25',str(tone)],stderr=subprocess.DEVNULL)
@@ -110,7 +121,7 @@ def main():
         except BrokenPipeError:
             return 0
         except (sqlite3.Error,OSError) as err:
-            if previous is not False:print('状态源不可用，暂停发送。',err,file=sys.stderr)
+            if previous is not False:print(local('状态源不可用，暂停发送。', 'Status unavailable. Transmission paused.'),err,file=sys.stderr)
             previous=False
             if args.once:return 1
         time.sleep(2)

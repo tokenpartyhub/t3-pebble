@@ -1,6 +1,6 @@
 // The sound preview plays only in response to a visitor's tap.
 const listen = document.getElementById('listen');
-const ping = new Audio('notify.wav');
+const ping = new Audio(new URL('notify.wav', siteRoot));
 ping.preload = 'none';
 listen.onclick = async () => {
   const message = document.getElementById('sound-status');
@@ -10,10 +10,10 @@ listen.onclick = async () => {
     await ping.play();
     listen.classList.add('playing');
     message.classList.add('sr-only');
-    message.textContent = '已播放提示音';
+    message.textContent = t('已播放提示音', 'Playing alert sound');
   } catch {
     message.classList.remove('sr-only');
-    message.textContent = '没能播放，请检查浏览器声音设置。';
+    message.textContent = t('没能播放，请检查浏览器声音设置。', 'Check the sound settings in your browser and try again.');
   }
 };
 ping.onended = () => listen.classList.remove('playing');
@@ -25,10 +25,11 @@ const quietDisplay = (() => {
   let interval;
 
   async function initialize() {
-    const response = await fetch('ui.wasm');
+    const response = await fetch(new URL('ui.wasm?v=7', siteRoot));
     if (!response.ok) throw new Error('Display unavailable');
     const { instance } = await WebAssembly.instantiate(await response.arrayBuffer());
     const ui = instance.exports;
+    ui.language(english ? 1 : 0);
     const ctx = screen.getContext('2d');
     const image = ctx.createImageData(480, 800);
     const pixels = new Uint32Array(ui.memory.buffer, ui.pixels(), 480 * 800);

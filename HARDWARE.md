@@ -1,3 +1,5 @@
+[English](HARDWARE.en.md) · **简体中文**
+
 # T3 Pebble 装配笔记
 
 先用 [A4 纸样](https://github.com/tokenpartyhub/t3-pebble/raw/refs/heads/main/hardware/fit.pdf) 核对现有模块。选实际大小，量准 50 mm 标尺。纸样均从正面看，后盖相当于透明。无须拆下已接好的屏去试折。
@@ -55,4 +57,4 @@
 [东山派硬件标注图](https://dongshanpi.com/YuzukiHD-Lizard/images/YuzukiHD-Lizard-sketch_map_v851s.png)标出功放和 SP+/SP−。[开源原理图](https://github.com/zltwork/Yuzukilizard/blob/master/Hardware/Schematic/SCH_Schematic1_2022-11-23.pdf)第 3 页画有 AW8010AFCR，H2 的 4、5 脚为 SPK+、SPK−，MICIN1P/N 均标为未接。另有[全志板卡介绍](https://www.aw-ol.com/boards/17)写支持外接功放，量产板须以实际丝印与已贴器件为准。
 
 - 后盖预留直径 20 mm、厚 5 mm 的喇叭空间。确认实板已装功放且负载符合规格，才将匹配的无源喇叭接至 SPK+ 和 SPK− 两端，负端不接地。暂不指定未经核实的阻抗和额定功率。
-- 当前提问提醒只需要播放。没有证据说明该板可直接收音。若日后需要语音，先让电脑在明确授权下收音，再考虑独立数字麦克风与引脚复用、驱动适配。当前软件不请求录音权限。
+- 当前提问提醒只需要播放。没有证据说明该板可直接收音。若日后需要语音，先让电脑在明确授权下收音，再考虑独立数字麦克风与引脚复用、驱动适配。极简提醒不录音。掌上助手只有配置可用的录音设备和模型，手动触发后才会录一段语音草稿。

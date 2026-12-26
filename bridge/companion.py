@@ -181,7 +181,7 @@ def ssh(host, command):
             '-oClearAllForwardings=yes',host,command]
 
 
-def dictate(host, model):
+def dictate(host, model, language='zh'):
     """Explicit 8-second recording on the board. Transcribe locally into an unsent draft."""
     with tempfile.TemporaryDirectory() as folder:
         wave = Path(folder)/'idea.wav'
@@ -190,6 +190,6 @@ def dictate(host, model):
                            stdout=out, check=True, timeout=18)
         if not 1024 < wave.stat().st_size < 300000:
             raise Unavailable('未录到有效音频。')
-        proc = subprocess.run(['whisper-cli','-m',str(model),'-l','zh','-nt','-f',str(wave)],
+        proc = subprocess.run(['whisper-cli','-m',str(model),'-l',language,'-nt','-f',str(wave)],
                               capture_output=True, check=True, text=True, timeout=60)
         return proc.stdout.strip()

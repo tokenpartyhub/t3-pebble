@@ -31,5 +31,13 @@ int main(void){
     for(int i=0;i<24;i++)draw(i+1001,20261227,i%7,i,59);
     assert(!ui.count);
     press(-1,-1,2000);press(480,800,2001);
-    puts("OK: alert, duplicate, disconnect, mute, timer, wraparound, rollover");
+    press(420,740,2002);
+    language(0);show(2003);
+    static unsigned int chinese[WIDTH*HEIGHT];
+    memcpy(chinese,pixels(),sizeof chinese);
+    press(242,140,2004);show(2005);
+    assert(memcmp(chinese,pixels(),sizeof chinese));
+    press(242,140,2006);show(2007);
+    assert(!memcmp(chinese,pixels(),sizeof chinese));
+    puts("OK: language, alert, duplicate, disconnect, mute, timer, wraparound, rollover");
 }

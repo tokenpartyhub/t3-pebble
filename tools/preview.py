@@ -8,6 +8,7 @@ for key, path, mime in [
     ('LOOPPNG','hardware/images/loop-handheld.jpg','image/jpeg'),
     ('PAIRPNG','hardware/images/handheld.jpg','image/jpeg'),
     ('DOCKPNG','hardware/images/dock.jpg','image/jpeg'),
+    ('ENFLEX','hardware/images/fpc.en.svg','image/svg+xml'),
     ('FPCSVG','hardware/images/fpc.svg','image/svg+xml')]:
     enc = base64.b64encode((root/path).read_bytes()).decode()
     template = template.replace(key, (f'data:{mime};base64,' if mime else '') + enc)

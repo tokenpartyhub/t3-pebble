@@ -2,7 +2,7 @@ ZIG ?= zig
 PYTHON ?= python3
 APP = system/ui.c system/linux.c
 HDR = system/glyphs.inc system/ui.h
-WASM_API = draw press metrics pixels frame receive expire muted alerting
+WASM_API = language draw press metrics pixels frame receive expire muted alerting
 WARN = -Wall -Wextra -Werror -std=c11
 .PHONY: all board demo test case
 all: overlay demo
