@@ -22,14 +22,15 @@
   <meta property="og:image:height" content="941">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../pebble.svg?v=7">
-  <link rel="stylesheet" href="../site.css?v=7">
-  <script defer src="../site.js?v=7"></script>
+  <link rel="stylesheet" href="../site.css?v=8">
+  <script defer src="../site.js?v=8"></script>
   <script defer src="../companion.js?v=7"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.75 4.65c0-1.45 1.31-2.21 2.58-1.46l12.2 7.33c1.18.71 1.18 2.25 0 2.96l-12.2 7.33c-1.27.75-2.58-.01-2.58-1.46z"/></symbol>
     <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
     <symbol id="restart" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a9 9 0 1 1 1.5 7"/></symbol>
   </svg>
@@ -37,6 +38,7 @@
     <div class="wrap bar">
       <a href="#top" class="brand"><img width="36" height="36" src="../pebble.svg?v=7" alt="">T3 Pebble</a>
       <nav aria-label="Main navigation">
+        <a href="#film">Film</a>
         <a href="#demo">Try it</a>
         <a href="#story">Why Pebble</a>
         <a href="#proof">Progress</a>
@@ -60,12 +62,31 @@
           <h1 id="title">Waiting for AI?<br>It’s waiting for <em>you</em><span>.</span></h1>
           <p class="lead">Three AI agents are running. One needs a decision. Pebble shows you the question. Tap an answer and confirm to keep work moving, without reaching for your phone.</p>
           <div class="hero-actions">
-            <a class="cta" href="#demo">Try the demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="sound" href="#proof">What works today <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+            <a class="cta" id="watch" href="#film" aria-controls="movie"><svg aria-hidden="true"><use href="#play"/></svg>Watch film <span>0:48</span></a>
+            <a class="sound" href="#demo">Try the demo <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
     </section>
+    <figure class="theater" id="film" aria-label="T3 Pebble concept film">
+      <video id="movie" width="1920" height="1080" playsinline controls preload="none"
+        poster="../film/coffee.jpg" src="../film/pebble-en.mp4" aria-label="Coffee Break" aria-describedby="synopsis">
+        <track kind="captions" srclang="zh" label="简体中文" src="../film/zh.vtt">
+        <track kind="captions" srclang="en" label="English" src="../film/en.vtt">
+        <a href="../film/pebble-en.mp4">Open the film</a>
+      </video>
+      <button type="button" class="film-cover" aria-label="Play Coffee Break, 48 seconds" aria-controls="movie" hidden>
+        <span class="film-info">Concept film · 0:48</span>
+        <span class="film-title">Coffee<br>Break</span>
+        <span class="film-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+      <div class="film-end" hidden>
+        <button type="button" aria-controls="movie"><svg aria-hidden="true"><use href="#restart"/></svg>Replay</button>
+        <a class="cta" href="#demo">Try both answers <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="film-error" role="status" hidden>Playback unavailable <a href="../film/pebble-en.mp4">Open MP4</a></div>
+      <figcaption id="synopsis" class="sr-only">While you make coffee, an AI agent pauses over a refund. On Pebble, you choose to deduct ¥30k and confirm. Week 3 falls from ¥100k to ¥70k, putting Week 4 in the lead at ¥90k. You start a new session to break down sales by store. This film illustrates the proposed interaction.</figcaption>
+    </figure>
     <section id="demo" aria-labelledby="demo-title">
       <div class="wrap playground">
         <div class="tour">

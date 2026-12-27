@@ -395,3 +395,50 @@ html:lang(en) .hero-actions { gap: clamp(14px,2vw,30px) }
   html:lang(en) .hero-actions .cta { padding-inline: 10px }
   html:lang(en) .hero-actions { gap: 10px }
 }
+
+/* Coffee Break */
+#watch { gap: 10px; white-space: nowrap }
+#watch span { font-size: .88em; opacity: .76; font-variant-numeric: tabular-nums }
+#watch svg { width: 1.05em; height: 1.05em }
+.theater {
+  isolation: isolate;
+  position: relative;
+  container-type: inline-size;
+  margin: clamp(30px,5vw,88px) auto;
+  width: min(calc(100% - var(--gutter) * 2), 145vh, 1280px);
+  aspect-ratio: 16/9;
+  border-radius: clamp(14px,2vw,32px);
+  overflow: hidden;
+  background: #123a31;
+  color: #fff8e7;
+  scroll-margin-block: clamp(20px,7vh,84px);
+  box-shadow: 0 16px 42px #44331816;
+}
+.theater video { width: 100%; height: 100%; display: block; object-fit: contain }
+.theater :focus-visible { outline: 3px solid #ffbf86; outline-offset: -4px }
+.film-cover,.film-end,.film-error { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center }
+.film-cover { flex-direction: column; text-align: left; width: 100%; padding-left: 6%; align-items: flex-start; background: url('film/coffee.jpg') center/cover no-repeat }
+.film-info { font-size: 1.65cqw; color: #ffca94; font-weight: 550; letter-spacing: .055em }
+.film-title { margin: 2.3cqw 0 3.5cqw; font-size: 6.1cqw; font-weight: 580; letter-spacing: -.05em; line-height: 1.14 }
+html:lang(en) .film-title { font: 7.3cqw/.99 var(--serif); letter-spacing: -.055em }
+.film-play { width: 6.6cqw; height: 6.6cqw; min-width: 34px; min-height: 34px; display: grid; place-items: center; color: var(--ink); background: #fff3db; border-radius: 50% }
+.film-play svg { width: 40%; height: 40% }
+.film-cover:hover .film-play { background: #ffbd80 }
+.film-end,.film-error { gap: clamp(14px,3cqw,36px); background: #0c302ce8; font-size: clamp(13px,1.8cqw,21px) }
+.film-end button { display: flex; align-items: center; gap: 6px; min-height: 44px }
+.film-end a { color: var(--ink); background: #ffbc82; padding: .65em 1.35em; gap: .65em }
+.film-end a:hover { background: #ffe0b9 }
+.film-error a { color: #ffc58d; text-decoration: underline }
+@media(max-width:1000px) { nav a[href="#story"] { display: none } }
+@media(max-width:720px) {
+  .theater { width: 92% }
+  .film-info { font-size: max(1.9cqw,10px); letter-spacing: 0 }
+  .film-cover { padding-left: 4% }
+  .film-title { font-size: 6.6cqw }
+  #watch { gap: 6px }
+}
+@media(max-width:370px) { #watch span { display: none } }
+@media(prefers-reduced-motion:no-preference) {
+  .film-play { transition: transform .25s,background .25s }
+  .film-cover:hover .film-play { transform: scale(1.08) }
+}

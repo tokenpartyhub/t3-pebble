@@ -8,7 +8,7 @@
 
 **T3 Pebble 是一款为 T3 Code 设计的开源桌面触屏原型。** 哪个任务需要你、它在问什么、你有什么选择，放在同一块小屏上。选好答案，核对后发回原会话。电脑继续干活，手机留在口袋里。
 
-**[试着做一次决定 →](https://tokenpartyhub.github.io/t3-pebble/?lang=zh#demo)**　[用自己的 T3 项目试读](COMPANION.md)　[下载首版外壳](https://github.com/tokenpartyhub/t3-pebble/raw/refs/heads/main/hardware/first-print/Pebble-USB-P0.zip)　[参与项目](CONTRIBUTING.md)
+**[看 48 秒概念短片《一杯咖啡的时间》](https://tokenpartyhub.github.io/t3-pebble/?lang=zh#film)** · **[试着做一次决定 →](https://tokenpartyhub.github.io/t3-pebble/?lang=zh#demo)**　[用自己的 T3 项目试读](COMPANION.md)　[下载首版外壳](https://github.com/tokenpartyhub/t3-pebble/raw/refs/heads/main/hardware/first-print/Pebble-USB-P0.zip)　[参与项目](CONTRIBUTING.md)
 
 [<img src="docs/images/oak.jpg" alt="T3 Pebble 桌面外观概念图，两项工作中，一项等你回答" width="760">](https://tokenpartyhub.github.io/t3-pebble/?lang=zh#demo)
 

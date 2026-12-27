@@ -8,7 +8,7 @@ You leave three AI agents running and go make coffee. The tests finish. The land
 
 **T3 Pebble is an open-source touchscreen prototype for T3 Code.** It puts the question, the task it belongs to and the available answers in one place. The goal is to let you check a decision and send it straight back to the waiting session, with your phone still in your pocket.
 
-**[Try both answers →](https://tokenpartyhub.github.io/t3-pebble/en/#demo)** · [Try your own project on Mac](COMPANION.en.md) · [Get the first enclosure](hardware/first-print/README.en.md) · [Contribute](CONTRIBUTING.en.md)
+**[Watch Coffee Break · 48 sec](https://tokenpartyhub.github.io/t3-pebble/en/#film)** · **[Try both answers →](https://tokenpartyhub.github.io/t3-pebble/en/#demo)** · [Try your own project on Mac](COMPANION.en.md) · [Get the first enclosure](hardware/first-print/README.en.md) · [Contribute](CONTRIBUTING.en.md)
 
 [<img src="docs/images/oak-en.jpg" alt="T3 Pebble concept showing two tasks running and one waiting for a reply" width="760">](https://tokenpartyhub.github.io/t3-pebble/en/#demo)
 

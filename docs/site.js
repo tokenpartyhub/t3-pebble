@@ -89,3 +89,59 @@ const quietDisplay = (() => {
     }
   };
 })();
+
+// Keep both the soundtrack and the download opt-in.
+(() => {
+  const film = document.getElementById('film');
+  const video = document.getElementById('movie');
+  const watch = document.getElementById('watch');
+  const cover = film.querySelector('.film-cover');
+  const end = film.querySelector('.film-end');
+  const failed = film.querySelector('.film-error');
+  const replay = end.querySelector('button');
+
+  function fail() {
+    end.hidden = cover.hidden = true;
+    failed.hidden = false;
+  }
+
+  async function play() {
+    end.hidden = cover.hidden = true;
+    video.controls = true;
+    video.focus({preventScroll: true});
+    try {
+      await video.play();
+    } catch (error) {
+      // A browser may require a second gesture on the native controls.
+      if (error.name !== 'NotAllowedError' && error.name !== 'AbortError') fail();
+    }
+  }
+  cover.hidden = false;
+  video.controls = false;
+  watch.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    film.scrollIntoView({block: 'center'});
+    if (!video.error) play();
+  });
+  cover.onclick = replay.onclick = play;
+  video.addEventListener('play', () => {
+    ping.pause();
+    listen.classList.remove('playing');
+    cover.hidden = end.hidden = failed.hidden = true;
+    video.controls = true;
+  });
+  video.addEventListener('ended', () => {
+    video.controls = false;
+    end.hidden = false;
+    if (document.activeElement === video) replay.focus({preventScroll: true});
+  });
+  video.addEventListener('error', fail);
+  if (video.error) fail();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting && !video.paused && !document.fullscreenElement &&
+          !video.webkitDisplayingFullscreen && !document.pictureInPictureElement) video.pause();
+    }).observe(video);
+  }
+})();

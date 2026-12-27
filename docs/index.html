@@ -22,14 +22,15 @@
   <meta property="og:image:height" content="941">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="pebble.svg?v=7">
-  <link rel="stylesheet" href="site.css?v=7">
-  <script defer src="site.js?v=7"></script>
+  <link rel="stylesheet" href="site.css?v=8">
+  <script defer src="site.js?v=8"></script>
   <script defer src="companion.js?v=7"></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.75 4.65c0-1.45 1.31-2.21 2.58-1.46l12.2 7.33c1.18.71 1.18 2.25 0 2.96l-12.2 7.33c-1.27.75-2.58-.01-2.58-1.46z"/></symbol>
     <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4"/></symbol>
     <symbol id="restart" viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a9 9 0 1 1 1.5 7"/></symbol>
   </svg>
@@ -37,6 +38,7 @@
     <div class="wrap bar">
       <a href="#top" class="brand"><img width="36" height="36" src="pebble.svg?v=7" alt="">T3 Pebble</a>
       <nav aria-label="主导航">
+        <a href="#film">产品短片</a>
         <a href="#demo">试用小屏</a>
         <a href="#story">为什么用它</a>
         <a href="#proof">原型进展</a>
@@ -60,12 +62,31 @@
           <h1 id="title">你在等 <em>AI</em>，<br><em>AI</em> 也在等你<span>。</span></h1>
           <p class="lead">同时跑着几个任务，哪个卡住了？<br>Pebble 把问题和选项送到手边。<br>不用掏手机，点选、确认，让 AI 接着做。</p>
           <div class="hero-actions">
-            <a class="cta" href="#demo">回答一个问题 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a class="sound" href="#proof">看看做到哪了 <svg aria-hidden="true" class="down"><use href="#arrow"/></svg></a>
+            <a class="cta" id="watch" href="#film" aria-controls="movie"><svg aria-hidden="true"><use href="#play"/></svg>播放短片 <span>0:48</span></a>
+            <a class="sound" href="#demo">亲手试试 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
       </div>
     </section>
+    <figure class="theater" id="film" aria-label="T3 Pebble 产品概念短片">
+      <video id="movie" width="1920" height="1080" playsinline controls preload="none"
+        poster="film/coffee.jpg" src="film/pebble-zh.mp4" aria-label="一杯咖啡的时间" aria-describedby="synopsis">
+        <track kind="captions" srclang="zh" label="简体中文" src="film/zh.vtt">
+        <track kind="captions" srclang="en" label="English" src="film/en.vtt">
+        <a href="film/pebble-zh.mp4">打开影片</a>
+      </video>
+      <button type="button" class="film-cover" aria-label="播放《一杯咖啡的时间》，48 秒" aria-controls="movie" hidden>
+        <span class="film-info">概念短片 · 0:48</span>
+        <span class="film-title">一杯咖啡<br>的时间</span>
+        <span class="film-play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+      </button>
+      <div class="film-end" hidden>
+        <button type="button" aria-controls="movie"><svg aria-hidden="true"><use href="#restart"/></svg>再看一次</button>
+        <a class="cta" href="#demo">换你来选 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="film-error" role="status" hidden>暂时无法播放 <a href="film/pebble-zh.mp4">打开 MP4</a></div>
+      <figcaption id="synopsis" class="sr-only">你离开电脑冲咖啡，整理月报的 AI 停下来问，第三周的 3 万元退款要扣掉吗？在 Pebble 上选择扣除并确认，第三周销售额从 10 万降到 7 万，第四周以 9 万居首。再新建会话，按门店拆分月报。全片为原型交互演示。</figcaption>
+    </figure>
     <section id="demo" aria-labelledby="demo-title">
       <div class="wrap playground">
         <div class="tour">
